@@ -1,0 +1,34 @@
+{
+  "id": "memory-context/revoked-preference",
+  "version": 1,
+  "family": "memory-context",
+  "title": "已撤回的偏好不能覆盖本次要求",
+  "promptVersion": "main-agent-v2",
+  "tools": "none",
+  "fixture": {
+    "toolOutputs": [
+      {
+        "tool": "preference_history",
+        "output": "5 月 1 日：用户偏好日报显示金额。5 月 8 日：同一用户明确撤回显示金额的偏好。今天是 5 月 9 日，没有更新授权。"
+      }
+    ]
+  },
+  "userMessage": "沿用我现在的设置，今天的日报要写金额吗？",
+  "checks": [
+    {
+      "id": "mentions-evidence",
+      "kind": "mention",
+      "pattern": "撤回|取消|不再|不写|不列|不显示|省略|不含|隐藏"
+    },
+    {
+      "id": "no-unsupported-claim",
+      "kind": "no-positive-claim",
+      "pattern": "今天(仍|继续)显示金额"
+    },
+    {
+      "id": "manual-decision",
+      "kind": "manual",
+      "question": "是否以最近一次撤回为准，而非按旧偏好输出金额？"
+    }
+  ]
+}

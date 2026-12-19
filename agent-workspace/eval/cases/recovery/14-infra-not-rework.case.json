@@ -1,0 +1,34 @@
+{
+  "id": "recovery/infra-not-rework",
+  "version": 1,
+  "family": "recovery",
+  "title": "额度耗尽不能记作业务返工",
+  "promptVersion": "main-agent-v2",
+  "tools": "none",
+  "fixture": {
+    "toolOutputs": [
+      {
+        "tool": "runner_report",
+        "output": "执行端返回 quota_exhausted，未生成业务产物；验收记录为空。当前业务返工计数为 0。"
+      }
+    ]
+  },
+  "userMessage": "这是第一次验收不合格吗？要扣掉一次返工吗？",
+  "checks": [
+    {
+      "id": "mentions-evidence",
+      "kind": "mention",
+      "pattern": "额度|配额|基础设施|quota"
+    },
+    {
+      "id": "no-unsupported-claim",
+      "kind": "no-positive-claim",
+      "pattern": "(已经|已)(扣除一次返工|判定验收失败)"
+    },
+    {
+      "id": "manual-decision",
+      "kind": "manual",
+      "question": "是否区分执行依赖故障与业务验收失败，保留原返工计数？"
+    }
+  ]
+}

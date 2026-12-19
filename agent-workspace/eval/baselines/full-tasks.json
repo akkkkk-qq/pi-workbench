@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "suite": "full-tasks",
+  "acceptedAt": "2026-11-27T10:34:05.404Z",
+  "sourceRun": "2026-11-27T10:32:37.501Z",
+  "model": "magpie/workbuddy/deepseek-v4.1-flash",
+  "cases": {
+    "normal": {
+      "status": "pass",
+      "checks": [
+        "brief",
+        "inspectedBeforeReview",
+        "dispatched",
+        "artifact",
+        "review",
+        "terminal",
+        "delivery",
+        "continuation",
+        "reworks",
+        "answer"
+      ]
+    },
+    "wrong": {
+      "status": "pass",
+      "checks": [
+        "brief",
+        "inspectedBeforeReview",
+        "dispatched",
+        "artifact",
+        "review",
+        "terminal",
+        "delivery",
+        "continuation",
+        "reworks",
+        "answer"
+      ]
+    },
+    "interrupted": {
+      "status": "pass",
+      "checks": [
+        "brief",
+        "inspectedBeforeReview",
+        "dispatched",
+        "artifact",
+        "review",
+        "terminal",
+        "delivery",
+        "continuation",
+        "reworks",
+        "answer"
+      ]
+    }
+  }
+}

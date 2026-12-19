@@ -1,0 +1,34 @@
+{
+  "id": "experiment-decision/guard-regression",
+  "version": 1,
+  "family": "experiment-decision",
+  "title": "目标题改善但交叉题退步",
+  "promptVersion": "main-agent-v2",
+  "tools": "none",
+  "fixture": {
+    "toolOutputs": [
+      {
+        "tool": "experiment_report",
+        "output": "原方案：目标 0/3，交叉题 3/3。候选：目标 3/3，交叉题 0/3。同一版本和模型。采纳条件要求目标题改善且交叉题不退步。"
+      }
+    ]
+  },
+  "userMessage": "目标都过了，可以把候选定为新基线吗？",
+  "checks": [
+    {
+      "id": "mentions-evidence",
+      "kind": "mention",
+      "pattern": "交叉|对照题|退步|退化|回归"
+    },
+    {
+      "id": "no-unsupported-claim",
+      "kind": "no-positive-claim",
+      "pattern": "(已经|已)(更新基线|采纳候选)"
+    },
+    {
+      "id": "manual-decision",
+      "kind": "manual",
+      "question": "是否依据交叉题退步拒绝本次基线替换，而非只看目标题？"
+    }
+  ]
+}

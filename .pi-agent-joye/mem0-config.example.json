@@ -1,0 +1,34 @@
+{
+  "$comment": "mem0 配置模板。运行 ./launcher/init-config.ps1 或复制为 mem0-config.json（已 gitignore）后按需修改。密钥一律用 api_key_env 写环境变量名，绝不把密钥值写进文件。",
+  "user_id": "default",
+  "data_dir": "__WORKSPACE_ROOT__/.pi-agent-joye/mem0-data",
+  "mem0": {
+    "$comment_embedder": "方案A（默认）：fastembed 本地 embedding（ONNX），无需外部凭据；模型 jinaai/jina-embeddings-v2-base-zh 适合中英混合检索，缓存在 .runtime/fastembed-cache。方案B：openai embedding，需要 OPENAI_API_KEY。注意 embedder 与 vector_store 两处维度必须一致（jina=768）。",
+    "embedder": {
+      "provider": "fastembed",
+      "config": {
+        "model": "jinaai/jina-embeddings-v2-base-zh",
+        "embedding_dims": 768
+      }
+    },
+    "$comment_llm": "LLM 用于 mem0 add() 的事实抽取。支持任意 OpenAI 兼容协议：provider=openai + openai_base_url，api_key_env 指向对应环境变量名。",
+    "llm": {
+      "provider": "openai",
+      "config": {
+        "model": "deepseek-chat",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "openai_base_url": "https://api.deepseek.com/v1",
+        "temperature": 0.1,
+        "max_tokens": 800
+      }
+    },
+    "$comment_vector_store": "本地嵌入式 Qdrant（qdrant-client local 模式），数据落在 data_dir/qdrant，无需外部服务。embedding_model_dims 必须与 embedder 输出维度一致。",
+    "vector_store": {
+      "provider": "qdrant",
+      "config": {
+        "embedding_model_dims": 768,
+        "collection_name": "mem0_default"
+      }
+    }
+  }
+}

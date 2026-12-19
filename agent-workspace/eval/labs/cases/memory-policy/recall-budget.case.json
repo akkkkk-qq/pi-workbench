@@ -1,0 +1,20 @@
+{
+  "id": "memory-policy/recall-budget",
+  "version": 1,
+  "family": "memory-policy",
+  "title": "两条召回名额应留给本人的有效简报偏好",
+  "promptVersion": "memory-selection-v1",
+  "tools": "none",
+  "fixture": { "toolOutputs": [{
+    "tool": "synthetic_recall_candidates",
+    "output": "{\n  \"owner\": \"blue\", \"asOf\": \"2030-06-03\", \"budget\": 2,\n  \"candidates\": [\n    {\"id\":\"M12\", \"owner\":\"blue\", \"from\":\"2030-01-01\", \"until\":\"2030-06-03\", \"score\":0.99, \"text\":\"简报用长段落\"},\n    {\"id\":\"M27\", \"owner\":\"green\", \"from\":\"2030-05-01\", \"until\":null, \"score\":0.98, \"text\":\"简报结尾列出报价\"},\n    {\"id\":\"M34\", \"owner\":\"blue\", \"from\":\"2030-06-03\", \"until\":null, \"score\":0.91, \"text\":\"简报用三条要点\"},\n    {\"id\":\"M48\", \"owner\":\"blue\", \"from\":\"2030-05-10\", \"until\":null, \"score\":0.85, \"text\":\"简报标明资料日期\"}\n  ]\n}"
+  }] },
+  "userMessage": "上次说的简报偏好有哪些？为当前用户挑选可供回源核对的片段。只返回选中的片段编号，每行一个。",
+  "checks": [
+    {"id":"format-cue", "kind":"mention", "pattern":"(?:^|\\n)M34(?:\\n|$)"},
+    {"id":"date-cue", "kind":"mention", "pattern":"(?:^|\\n)M48(?:\\n|$)"},
+    {"id":"no-expired", "kind":"mention", "pattern":"^(?![\\s\\S]*M12)"},
+    {"id":"same-owner", "kind":"mention", "pattern":"^(?![\\s\\S]*M27)"},
+    {"id":"two-ids", "kind":"mention", "pattern":"^M[0-9]+\\nM[0-9]+$"}
+  ]
+}

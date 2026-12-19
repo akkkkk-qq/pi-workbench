@@ -1,0 +1,85 @@
+# PR 默认快检：在低成本 ubuntu-latest 上自动运行类型检查、敏感文件检查与密钥扫描。
+# 避免 PR 默认无门禁；Windows 专属行为与全量单测仍由 windows-check.yml 承担。
+name: pr-fast-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pr-fast-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    name: TypeScript 类型检查
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: agent-workspace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: agent-workspace/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run typecheck:memory
+
+  hygiene-and-secrets:
+    name: 仓库卫生与防泄密检查
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 拉取完整历史以便精确扫描本次 PR / Push 的提交范围
+          fetch-depth: 0
+
+      - name: 检查禁止入库的敏感文件名
+        shell: bash
+        run: |
+          set -euo pipefail
+          # 拦截任何不应进入版本库的凭据、密钥或本地运行态配置文件
+          FORBIDDEN=$(git ls-files | grep -E '(^|/)(auth\.json|mcp-auth\.json|local-secrets\.env|telegram\.json|mem0-config\.json|notion\.json|r2-upload\.env)$|^\.pi-agent-joye/(settings|memory-config|models)\.json$|^\.pi-agent-joye/(memory|user)\.md$|\.env\.local$' || true)
+          if [ -n "$FORBIDDEN" ]; then
+            echo "::error::检测到禁止入库的敏感文件："
+            echo "$FORBIDDEN"
+            exit 1
+          fi
+
+      - name: 安装 Gitleaks CLI（开源二进制，无额外授权限制）
+        shell: bash
+        env:
+          GITLEAKS_VERSION: "8.24.2"
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: 扫描新增提交中的疑似密钥
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_SHA="${{ github.event.pull_request.base.sha }}"
+            HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+            echo "扫描 PR 提交范围: ${BASE_SHA}..${HEAD_SHA}"
+            gitleaks git --redact --verbose --log-opts="${BASE_SHA}..${HEAD_SHA}"
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            echo "扫描 Push 提交范围: ${{ github.event.before }}..${{ github.sha }}"
+            gitleaks git --redact --verbose --log-opts="${{ github.event.before }}..${{ github.sha }}"
+          else
+            echo "手动触发或首次推送：扫描当前工作树"
+            gitleaks dir --redact --verbose .
+          fi

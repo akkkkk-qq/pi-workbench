@@ -1,0 +1,18 @@
+{
+  "name": "langfuse-observability",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local Pi tracing extension with redacted, bounded question/final answer capture and model diagnostics.",
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "dependencies": {
+    "@langfuse/otel": "^6.0.0",
+    "@langfuse/tracing": "^6.0.0",
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/sdk-node": "^0.223.0"
+  }
+}

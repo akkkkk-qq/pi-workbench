@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import type {RunnerRequest} from '../src/evidence-runner.ts';
+import {createWorkerPresentation} from '../src/worker-presentation.mjs';
+
+function fixture(){const dir=mkdtempSync(join(tmpdir(),'worker-display-'));return{request:{taskId:'task',runId:'run-123456',phase:'coder',goalTitle:'待办网页',dir} satisfies Pick<RunnerRequest,'taskId'|'runId'|'phase'|'goalTitle'|'dir'>,host:{workspaceId:'wTest',paneId:'wTest:p1'},env:{HERDR_ENV:'1',HERDR_PANE_ID:'wTest:p1',HERDR_WORKSPACE_ID:'wTest'}};}
+test('有限worker进入列表，结束撤销生命周期并保留待核对展示',async()=>{const f=fixture(),calls:string[][]=[];const p=createWorkerPresentation(f.request,f.host,{env:f.env,transport:async(args:string[])=>{calls.push(args)}});await p.start();await p.finish({taskId:'task',runId:'run-123456',phase:'coder',exitCode:0,reason:'goal_complete'});await p.finish(null);assert.equal(calls.filter(c=>c[1]==='report-agent').length,1);assert.equal(calls.filter(c=>c[1]==='release-agent').length,1);assert.equal(calls[0]![calls[0]!.indexOf('--state')+1],'working');assert.ok(calls.some(c=>c.includes('待办网页 · 执行 · 执行已结束·验收另查')));assert.equal(calls.at(-1)![1],'release-agent');const seq=calls.filter(c=>c.includes('--seq')).map(c=>Number(c[c.indexOf('--seq')+1]));assert.deepEqual(seq,[1,2,3,4]);assert.ok(!calls.some(c=>c.includes('delivered')||c.includes('accepted')));});
+test('身份不符结果不显示执行成功；仅操作自己登记窗格',async()=>{const f=fixture(),calls:string[][]=[];const p=createWorkerPresentation(f.request,f.host,{env:f.env,transport:async(args:string[])=>{calls.push(args)}});await p.start();await p.finish({taskId:'other',runId:'run-123456',phase:'coder',exitCode:0,reason:'goal_complete'});assert.ok(calls.some(c=>c.includes('待办网页 · 执行 · 执行异常·需核对')));assert.ok(calls.filter(c=>c[0]==='pane').every(c=>c[2]==='wTest:p1'));});
+test('展示通信失败不拒绝执行路径，并留下非敏感诊断',async()=>{const f=fixture();let attempts=0;const p=createWorkerPresentation(f.request,f.host,{env:f.env,transport:async()=>{attempts++;throw Error('secret-should-not-be-logged')},diagnostic:()=>{}});await p.start();await p.finish(null);assert.equal(attempts,6);const log=readFileSync(join(f.request.dir,'presentation-errors.jsonl'),'utf8');assert.match(log,/release-agent/);assert.doesNotMatch(log,/secret-should-not-be-logged/);});
+test('外部环境或窗格身份不匹配时不向Herdr写入',async()=>{for(const env of [{},{HERDR_ENV:'1',HERDR_PANE_ID:'other',HERDR_WORKSPACE_ID:'wTest'}]){const f=fixture();let writes=0;const p=createWorkerPresentation(f.request,f.host,{env,transport:async()=>{writes++}});await p.start();await p.finish(null);assert.equal(writes,0)}});

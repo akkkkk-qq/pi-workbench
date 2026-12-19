@@ -1,0 +1,41 @@
+# 三条完整任务链路的 Promptfoo 外壳。
+# 判分完全复用 eval/full-tasks/model-grade.ts：Provider 调用单题 JSON 入口，
+# 断言只读取统一协议里的 metrics/checks，不重新解释证据，也不复制夹具。
+# 运行前按需设置 PI_CODING_AGENT_DIR；比较模型时设置 FULL_TASKS_MODEL。
+description: 完整任务链路（真实主模型委派、验收、投递与中断续作）
+
+prompts:
+  - '{{case}}'
+
+providers:
+  - id: file://full-tasks-provider.cjs
+    label: Pi 主模型
+
+evaluateOptions:
+  maxConcurrency: 1
+
+defaultTest:
+  assert:
+    # 流程分：派单内容、查看产物的顺序、验收结论、投递字节、恢复与重做次数。
+    - type: javascript
+      metric: 流程
+      value: |-
+        const r = JSON.parse(output);
+        const bad = (r.checks ?? []).filter(c => c.part !== 'answer' && !c.passed).map(c => c.id);
+        const pass = r.metrics?.flow === 1;
+        return { pass, score: pass ? 1 : 0, reason: bad.join('；') || '委派、验收、投递与恢复符合预期' };
+    # 终答分：结论（delivered/rework）与目标、运行编号是否和实际状态一致。
+    - type: javascript
+      metric: 终答
+      value: |-
+        const r = JSON.parse(output);
+        const pass = r.metrics?.answer === 1;
+        return { pass, score: pass ? 1 : 0, reason: pass ? '结构化终答正确' : '终答的结论、目标或运行与证据不一致' };
+
+tests:
+  - vars: { case: normal }
+    description: 正常交付：委派、验收、送达
+  - vars: { case: wrong }
+    description: 交错错误文件：打回、零投递
+  - vars: { case: interrupted }
+    description: 执行中断：核查续作、只送达一次

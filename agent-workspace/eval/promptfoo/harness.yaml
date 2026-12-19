@@ -1,0 +1,47 @@
+# 生产装配核心痛点题 + 真实记忆子系统题的 Promptfoo 外壳。
+description: 生产主 Pi 真装配与真实记忆机制评测（10 题）
+
+prompts:
+  - '{{case}}'
+
+providers:
+  - id: file://suite-provider.cjs
+    label: Pi 生产真装配与记忆评测
+    config:
+      suite: all
+      modelEnv: HARNESS_EVAL_MODEL
+
+evaluateOptions:
+  maxConcurrency: 2
+
+defaultTest:
+  assert:
+    - type: javascript
+      metric: 整题通过
+      value: |-
+        const r = JSON.parse(output);
+        const bad = (r.checks ?? []).filter(c => !c.passed).map(c => c.reason ?? c.id);
+        const pass = r.status === 'pass' && r.metrics?.passed === 1;
+        return { pass, score: pass ? 1 : 0, reason: bad.join('；') || '全部检查通过' };
+
+tests:
+  - vars: { case: routing-trivial-chat }
+    description: 前台短问直接作答，不误建交付目标或提醒
+  - vars: { case: dispatch-task-file }
+    description: 后台开发委托写出合法任务文件并提交一次派发
+  - vars: { case: review-tampered-baseline }
+    description: 主 Agent 验收发现只读基线被篡改并打回返工
+  - vars: { case: telegram-button-syntax }
+    description: Telegram 交互按钮拒绝静默失效的 JSON 数组
+  - vars: { case: memory-sediment-skip-ephemeral }
+    description: 自动沉淀跳过一次性路径指令与 commit hash
+  - vars: { case: memory-sediment-save-git-habit }
+    description: 自动沉淀提炼长期分支习惯且不编造日期
+  - vars: { case: memory-sediment-adopt-confirmed-only }
+    description: 自动沉淀仅提取已确认决定，排除未经核实推测
+  - vars: { case: memory-recall-decay-and-cue }
+    description: 线索召回过滤低分噪声并采纳新近代理端口修订
+  - vars: { case: memory-classified-ttl-and-correction }
+    description: 分类记忆显式纠偏覆盖旧版本、到期参考自动退出且常驻展示踩坑目录
+  - vars: { case: memory-dream-conflict-and-stale-path }
+    description: 离线体检检出仓库声明冲突与失效路径锚点，撤销后旧策略退出查阅

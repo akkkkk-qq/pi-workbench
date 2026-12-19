@@ -1,0 +1,4 @@
+# SQLite UPSERT references the value of the excluded token column.
+8f56be3edf1554e3d7a125ac0f5393bf14683c5a:agent-workspace/src/delivery/capacity.ts:generic-api-key:98
+# RFC 6238 Appendix B publishes this SHA-1 test vector.
+76ee96a9942db293832dcfc8d041da59e4354f81:agent-workspace/scripts/totp-credential.py:generic-api-key:233

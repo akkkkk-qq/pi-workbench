@@ -1,0 +1,58 @@
+# Windows 检查：本项目的主要故障面在 Windows 专属行为（路径转义、PowerShell 启动、
+# 进程派生与终止、CRLF/BOM），其他平台的通过不能替代这里的验证。
+name: windows-check
+
+on:
+  # PR 默认不跑；加 ci 标签后触发，撤掉标签只影响下一次运行。
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 同一分支连续推送时只保留最新一次，避免为过期提交继续消耗 Windows 分钟数。
+concurrency:
+  group: windows-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # 标签只能在 job 层判断；不带 ci 标签的 PR 不启动 Windows 运行。
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci')
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: agent-workspace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: agent-workspace/package-lock.json
+      # 邮件归一化、QQ 同步等脚本依赖本机 Python；装到 PATH 上并用环境变量指向它，
+      # 避免把开发机的安装路径写死进测试。
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: echo "PI_SEARCH_PYTHON=$(python -c 'import sys; print(sys.executable)')" >> $env:GITHUB_ENV
+      # 测试使用独立临时数据库与隔离 agent 目录；这里只装依赖，不读取任何凭据。
+      - run: npm ci
+      # typecheck + 记忆扩展类型检查 + 全量测试。
+      - run: npm run check
+      # 记忆子系统 TS 集成与单元测试：必须使用 node --test（原生 ESM 按 ?test=N 隔离模块缓存），
+      # 严禁改用 tsx（tsx 忽略 URL query 会导致跨测试缓存污染）。
+      - name: Memory TypeScript tests
+        working-directory: .
+        run: node --test .pi-agent-joye/tests/classified-memory.test.ts .pi-agent-joye/tests/core-memory.test.ts .pi-agent-joye/tests/context-budget.test.ts .pi-agent-joye/tests/rolling-recap-and-state-slots.test.ts .pi-agent-joye/tests/memory-extensions.test.ts .pi-agent-joye/tests/telegram-notify.test.ts
+      # 记忆子系统 Python 历史检索确定性测试（纯本地 SQLite FTS5，无外网/LLM 依赖）。
+      - name: Memory Python session search test
+        working-directory: .
+        run: python .pi-agent-joye/tests/test_session_search.py
+      - name: Memory Python search upgrade test
+        working-directory: .
+        run: python .pi-agent-joye/tests/test_search_upgrade.py

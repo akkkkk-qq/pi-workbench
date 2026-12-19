@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generator" content="work-pi-template:portfolio">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src https: data:; base-uri 'none'; form-action 'none'">
+<title>work-pi · 个人 AI 工作台工程作品集</title>
+<meta name="description" content="work-pi：面向 Windows 的个人 AI 工作台——多 Agent 隔离协作、L0–L3 分层记忆与可核验交付系统工程作品集展示。">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>work-pi</span>
+      <span class="brand-pill">PORTFOLIO</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#context">背景</a>
+      <a href="#architecture">系统架构</a>
+      <a href="#capabilities">核心能力</a>
+      <a href="#engineering">工程攻坚</a>
+      <a href="#verification">实测验证</a>
+      <a href="#reports">在线报告</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="切换深浅色主题">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">深色</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-subnav" aria-label="移动端快捷导航">
+    <a href="#context">背景与痛点</a>
+    <a href="#architecture">系统架构</a>
+    <a href="#capabilities">核心能力</a>
+    <a href="#engineering">工程难点</a>
+    <a href="#verification">实测数据</a>
+    <a href="#reports">报告链接</a>
+  </nav>
+</header>
+
+<main id="top" class="container">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero reveal" aria-label="项目概览">
+    <div class="hero-kicker">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>WINDOWS PERSONAL AI WORKBENCH · ENGINEERING SHOWCASE</span>
+    </div>
+    <h1 class="hero-title">work-pi</h1>
+    <p class="hero-subtitle">面向 Windows 的个人 AI 工作台：多 Agent 隔离协作、分层自治记忆与可信交付系统</p>
+    <span class="hero-en">Thin Router Orchestration · Dual-Channel Workers · Layered Memory L0–L3 · Verifiable Delivery</span>
+    <p class="hero-lead">
+      将 AI 从“单窗口聊天助手”重构为可长期运行的个人工程工作台：以 Telegram / 飞书为主要移动入口，主 Agent 负责轻量分诊与独立质量验收，子 Worker 在无头进程或常驻窗格中隔离执行，并用 <strong>SQLite 状态机、SHA-256 产物基线与真实渠道回执</strong>严格守住「执行停下 ≠ 验收通过 ≠ 真实送达」的工程边界。
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#architecture">查看系统架构</a>
+      <a class="btn btn-secondary" href="#engineering">工程难点与解法</a>
+      <a class="btn btn-secondary" href="#reports">在线盘点报告 ↗</a>
+    </div>
+    <div class="hero-metrics" aria-label="关键工程指标">
+      <div class="metric-card ok">
+        <span class="metric-val">1,202 / 1,210</span>
+        <span class="metric-label">工作台隔离测试通过（130 文件 · 双 tsc 0 错，+1 并发项单跑过）</span>
+      </div>
+      <div class="metric-card accent">
+        <span class="metric-val">4 × 2</span>
+        <span class="metric-label">4 类 CLI Worker（claude / agy / codex / pi）× 双通道执行</span>
+      </div>
+      <div class="metric-card indigo">
+        <span class="metric-val">L0–L3</span>
+        <span class="metric-label">分层自治记忆体系（20 条常驻 + 状态槽 + 6 段接力 + 双检索引擎）</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-val">3-Stage</span>
+        <span class="metric-label">执行 / 独立验收 / 真实送达硬分离，拒绝以停下冒充交付</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 01 项目背景与痛点 ==================== -->
+  <section id="context" class="section reveal">
+    <div class="section-head">
+      <span class="section-kicker">01 · CONTEXT &amp; PROBLEM STATEMENT</span>
+      <h2 class="section-title">项目背景与要解决的核心工程问题</h2>
+      <p class="section-desc">
+        在真实个人研发与日常信息管理中，直接把复杂任务交给单个聊天 Agent 往往会在并发阻塞、虚假完成、上下文漂移与 Windows 运行时碎片化四处碰壁。work-pi 的每一层设计都围绕这四个具体痛点展开。
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">PROBLEM 01</span>
+          <span class="problem-en">Context Bloat &amp; Blocking</span>
+        </div>
+        <h3>单窗对话阻塞，多步工程任务拖垮主会话</h3>
+        <div class="problem-vs">
+          <div class="vs-box pain">
+            <span class="vs-tag">痛点</span>
+            主对话同时扛需求沟通、代码搜索、构建测试与报告编写，上下文迅速膨胀、单轮延迟飙升，且无法并行推进多个任务。
+          </div>
+          <div class="vs-box solve">
+            <span class="vs-tag">解法</span>
+            主 Pi 轻量化为 <strong>Thin Router</strong>（<code>mode="simple"</code>，并发上限 4）：纯问答与小改动快答，多步任务通过 5 工具异步派给独立 Worker 并按需切 Git Worktree。
+          </div>
+        </div>
+      </article>
+
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">PROBLEM 02</span>
+          <span class="problem-en">Illusion of Completion</span>
+        </div>
+        <h3>“进程停下 / 自述完成”不等于真正可交付</h3>
+        <div class="problem-vs">
+          <div class="vs-box pain">
+            <span class="vs-tag">痛点</span>
+            终端窗格变 <code>idle</code>、子进程返回 0 或模型口头宣称“已完成”，都可能是假完成；投递遇网抖重发还会造成重复刷屏。
+          </div>
+          <div class="vs-box solve">
+            <span class="vs-tag">解法</span>
+            建立 <strong>Executed → Accepted → Delivered</strong> 三段状态机：主 Agent 实读产物/跑测试才可 <code>accept</code>，提交前复核 SHA-256，拿到渠道真实 <code>messageId</code> 才标 <code>delivered</code>。
+          </div>
+        </div>
+      </article>
+
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">PROBLEM 03</span>
+          <span class="problem-en">Memory Drift &amp; Cache Loss</span>
+        </div>
+        <h3>长期记忆易过期污染，且破坏 Prompt 缓存</h3>
+        <div class="problem-vs">
+          <div class="vs-box pain">
+            <span class="vs-tag">痛点</span>
+            把动态状态和历史记录全部拼进系统提示，既打碎 KV Cache，又容易让过期结论盖过当前源码与任务库事实。
+          </div>
+          <div class="vs-box solve">
+            <span class="vs-tag">解法</span>
+            <strong>L0 冻结前缀（≤8KB）+ L1 尾部动态槽 + L2 6 段接力 + L3 按需回源</strong>；所有记忆严格标注为“线索”，绝不覆盖 SQLite 任务事实或用户确认槽。
+          </div>
+        </div>
+      </article>
+
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">PROBLEM 04</span>
+          <span class="problem-en">Windows Runtime Friction</span>
+        </div>
+        <h3>Windows 进程、路径、Shell 与代理行为差异</h3>
+        <div class="problem-vs">
+          <div class="vs-box pain">
+            <span class="vs-tag">痛点</span>
+            命令行 8191 字符限制、<code>.ps1/.cmd</code> 壳层孤儿进程、PowerShell 与裸 Node 代理差异、WSL bash 误触发与多套运行时漂移。
+          </div>
+          <div class="vs-box solve">
+            <span class="vs-tag">解法</span>
+            单运行时 junction（<code>pi-1.4.0</code>）、原生 <code>spawn</code> + stdin 传参、<code>taskkill /T /F</code> 进程树清理、受管 <code>pi-supervisor</code> 崩溃恢复与显式代理探测。
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 02 系统架构总览 ==================== -->
+  <section id="architecture" class="section reveal">
+    <div class="section-head">
+      <span class="section-kicker">02 · SYSTEM ARCHITECTURE OVERVIEW</span>
+      <h2 class="section-title">系统架构总览（端到端派活、记忆底座与权威红线）</h2>
+      <p class="section-desc">
+        基于仓库源码实盘核对的现行生效架构：极简 5 工具派活主链（<code>config/workbench.json</code>）协同 L0–L3 自治记忆层与 Windows 单运行时守护。
+      </p>
+    </div>
+
+    <div class="arch-canvas" role="region" aria-label="work-pi 系统架构流程图">
+      <div class="arch-canvas-head">
+        <h3 class="arch-canvas-title">End-to-End Architecture Blueprint</h3>
+        <div class="arch-tags">
+          <span class="arch-tag">Runtime: pi-1.4.0</span>
+          <span class="arch-tag">Dispatch: simple / headless</span>
+          <span class="arch-tag">Legacy: readonly</span>
+          <span class="arch-tag">Max Concurrent: 4</span>
+        </div>
+      </div>
+
+      <div class="arch-flow">
+        <!-- Row 1: 01 入口 -> 02 主路由 -->
+        <div class="arch-row-top">
+          <div class="arch-layer layer-sky">
+            <div class="arch-layer-head">
+              <span class="layer-num num-sky">01</span>
+              <div class="layer-titles">
+                <h3>多端入口与回源路由</h3>
+                <span class="layer-en">Ingress &amp; ChannelRouter</span>
+              </div>
+            </div>
+            <ul class="arch-list">
+              <li><strong>Telegram 主入口</strong>：<code>@llblab/pi-telegram</code> 桥接、6 固定菜单命令与受管 <code>/new</code> <code>/restart</code>。</li>
+              <li><strong>飞书内嵌桥接</strong>：<code>FeishuBridge</code> 同进程挂载，独立权限与派发/验收卡片回调，不与 Telegram 串台。</li>
+              <li><strong>原路回源</strong>：<code>ChannelRouter</code> 持久化 <code>originChannel/Target</code>，通知、附件与网页链接原路回投。</li>
+            </ul>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <span class="arrow-v">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>
+              <span>入站消息 / 来源绑定</span>
+            </span>
+            <span class="arrow-h">
+              <svg width="24" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </div>
+
+          <div class="arch-layer layer-amber">
+            <div class="arch-layer-head">
+              <span class="layer-num num-amber">02</span>
+              <div class="layer-titles">
+                <h3>主 Pi 轻量化分诊（Thin Router）</h3>
+                <span class="layer-en">Main Pi · Coordination Policy v11</span>
+              </div>
+            </div>
+            <ul class="arch-list">
+              <li><strong>工具面收束</strong>：<code>dispatch.mode="simple"</code>、<code>legacyTools="readonly"</code>，旧写工具不注册，防新旧混用。</li>
+              <li><strong>Fast Triage 快答</strong>：问答、查记忆/工程账本、<code>reminder_create</code> 纯提醒、邮件与单处微调前台直答。</li>
+              <li><strong>自主 5 工具派活</strong>：多步任务自主决策执行模式与 Worker，调用 <code>dispatch</code> / <code>worker_tell</code> / <code>task_status</code> / <code>task_finish</code> / <code>worker_list</code>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-arrow" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>
+          <span>契约哈希幂等去重 · 按需切 Git Worktree · 拍目录基线 SHA-256</span>
+        </div>
+
+        <!-- Row 2: 03 双通道执行与可信内核 -->
+        <div class="arch-layer layer-emerald">
+          <div class="arch-layer-head">
+            <span class="layer-num num-emerald">03</span>
+            <div class="layer-titles">
+              <h3>双通道 Worker 执行与可信内核</h3>
+              <span class="layer-en">Dual-Channel Execution &amp; SQLite Trust Kernel</span>
+            </div>
+          </div>
+          <div class="sub-grid-2">
+            <div class="sub-node">
+              <div class="sub-node-head">
+                <h4 class="sub-node-title">Headless 无头单次通道</h4>
+                <span class="pill default">当前默认</span>
+              </div>
+              <ul class="arch-list">
+                <li><strong>原生直启</strong>：<code>spawn</code> 参数数组 + stdin 传 Prompt，零 Tab 污染、跑完即毁。</li>
+                <li><strong>专长路由</strong>：<code>claude</code>（代码）/ <code>agy</code>（通用），不可用按 <code>codex → pi</code> 自动回退。</li>
+                <li><strong>磁盘证据</strong>：落盘 <code>meta.json</code> / <code>output.log</code>（4MB 截断）/ 原子 <code>exit.json</code>，超时整树终止。</li>
+              </ul>
+            </div>
+            <div class="sub-node">
+              <div class="sub-node-head">
+                <h4 class="sub-node-title">Interactive 常驻窗格通道</h4>
+                <span class="pill">Herdr 按需</span>
+              </div>
+              <ul class="arch-list">
+                <li><strong>长周期迭代</strong>：复用同目录空闲窗格或新开不抢焦点 Tab，支持多轮深改。</li>
+                <li><strong>中途纠偏</strong>：支持 <code>worker_tell</code> 传话、按键序列与 <code>interrupt</code> 打断改向。</li>
+                <li><strong>三层解耦观测</strong>：≤20s DB 心跳 + <code>herdr agent wait</code> 围栏 + 60s 低频兜底对账。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="kernel-strip">
+            <span class="kernel-lbl">可信内核：</span>
+            <span class="chip">SQLite 4 表 (Task / Run / Lease / Event)</span>
+            <span class="chip">60s 租约防脑裂</span>
+            <span class="chip">增量产物 SHA-256</span>
+            <span class="chip">PI_AGENT_WORKSPACE_ROLE 隔离</span>
+          </div>
+        </div>
+
+        <div class="flow-arrow" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>
+          <span>RelayInbox 唤醒 [派活待验收] · 绝不凭退出码或窗格停下自动放行</span>
+        </div>
+
+        <!-- Row 3: 04 验收、返工与投递收据 -->
+        <div class="arch-layer layer-rose">
+          <div class="arch-layer-head">
+            <span class="layer-num num-rose">04</span>
+            <div class="layer-titles">
+              <h3>主 Agent 独立验收、有限返工与投递收据</h3>
+              <span class="layer-en">Verify · Bounded Rework · Delivery Receipt</span>
+            </div>
+          </div>
+          <div class="sub-grid-3">
+            <div class="sub-node">
+              <div class="sub-node-head">
+                <h4 class="sub-node-title">实际核验 Verify</h4>
+                <span class="pill default">accept</span>
+              </div>
+              <ul class="arch-list">
+                <li>读 <code>task_status</code> 输出并实读文件/跑测试，拒绝只信 Worker 自述。</li>
+                <li>强制提交 <code>summary</code> + <code>checks</code>，落库前复核磁盘 SHA-256 防漂移。</li>
+              </ul>
+            </div>
+            <div class="sub-node">
+              <div class="sub-node-head">
+                <h4 class="sub-node-title">有限返工 Rework</h4>
+                <span class="pill warn">上限 2 轮</span>
+              </div>
+              <ul class="arch-list">
+                <li>不通过新建独立子 <code>run_id</code> + 新基线返工；超限须经用户明确确认。</li>
+                <li>超时/进程崩溃记 <code>failed</code>（基础设施故障），不占用业务返工额度。</li>
+              </ul>
+            </div>
+            <div class="sub-node">
+              <div class="sub-node-head">
+                <h4 class="sub-node-title">真实投递 Receipt</h4>
+                <span class="pill">delivered</span>
+              </div>
+              <ul class="arch-list">
+                <li>支持 <code>text</code> / <code>file</code> / <code>html-link</code>（手机预检 + R2 PUT + GET 哈希核对）。</li>
+                <li>拿到真实 <code>messageId</code> 才标 <code>delivered</code>；<code>unknown</code> 严禁自动重发。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: 05 记忆底座 + 06 运行时守卫 -->
+        <div class="arch-base-split">
+          <div class="arch-layer layer-violet">
+            <div class="arch-layer-head">
+              <span class="layer-num num-violet">05</span>
+              <div class="layer-titles">
+                <h3>L0–L3 自治记忆与知识底座</h3>
+                <span class="layer-en">Autonomous Memory · .pi-agent-joye/</span>
+              </div>
+            </div>
+            <ul class="arch-list">
+              <li><strong>L0 分类常驻（20 条）+ L1 状态槽</strong>：前缀冻结 ≤8KB 保缓存，动态环境槽尾部注入。</li>
+              <li><strong>L2 6 段滚动接力 + L3 双检索引擎</strong>：压缩落盘 <code>rolling-latest.json</code>；按需查 FTS5 <code>session_search</code> 与跨 Agent <code>engineering_ledger</code>。</li>
+              <li><strong>语义召回与降级隔离</strong>：<code>mem0</code> 按 <code>cue</code> 触发、<code>agent_end</code> 单次筛选双轨分流；任一层故障仅降级可观测，不阻断主对话。</li>
+            </ul>
+          </div>
+
+          <div class="arch-layer layer-teal">
+            <div class="arch-layer-head">
+              <span class="layer-num num-teal">06</span>
+              <div class="layer-titles">
+                <h3>Windows 运行时与守护守卫</h3>
+                <span class="layer-en">Single Runtime &amp; Supervisor Guardrails</span>
+              </div>
+            </div>
+            <ul class="arch-list">
+              <li><strong>单运行时约定</strong>：<code>pi-current</code> junction → <code>runtimes/pi-1.4.0</code> + 唯一配置目录，杜绝多安装漂移。</li>
+              <li><strong>有限崩溃恢复</strong>：<code>pi-supervisor.mjs</code> 校验 PID/出生时间/父子关系，预算 3 次 + 2s 实例绑定健康回执。</li>
+              <li><strong>提前压缩与外设</strong>：256K <code>context-budget</code> 稳住长会话延迟；邮件账本与本地签名 Webhook 均遵循授权审批边界。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 权威红线 -->
+        <aside class="truth-banner">
+          <strong>权威事实红线 / SOURCE OF TRUTH：</strong>
+          Herdr <code>idle/done</code>、进程退出码、Worker 自述以及 L0–L3 所有记忆与进展文件均<strong>不是</strong>完成证明；当前任务与投递状态的唯一权威是 <strong>SQLite 任务库（<code>agent-workspace.db</code>）+ 不可变收据与产物 SHA-256 + 真实渠道回执 <code>messageId</code></strong>。
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03 核心能力模块 ==================== -->
+  <section id="capabilities" class="section reveal">
+    <div class="section-head">
+      <span class="section-kicker">03 · CORE CAPABILITIES</span>
+      <h2 class="section-title">核心能力矩阵（6 大工程模块）</h2>
+      <p class="section-desc">
+        覆盖任务编排、长期记忆、人工接管、平台适配、产物发布与安全防线六个维度，全部围绕可维护、可观测、可核验的工程目标设计。
+      </p>
+    </div>
+
+    <div class="cap-grid">
+      <article class="cap-card">
+        <div class="cap-icon-row">
+          <span class="cap-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span class="cap-en">Multi-Agent Dispatch</span>
+        </div>
+        <h3>多 Agent 派活与隔离执行</h3>
+        <p>主 Pi 无需用户手写 JSON 或指定底层工具，自主完成“是否分派 / 执行模式 / Worker 专长”三轴决策，并控制最大 4 路并发。</p>
+        <ul class="cap-points">
+          <li>Headless 默认直启（零窗格污染）+ Interactive 按需常驻纠偏</li>
+          <li>同目录并发自动切 <code>dispatch/&lt;taskId&gt;</code> Git Worktree</li>
+          <li>契约哈希（<code>contractHash</code>）+ <code>idempotency_key</code> 幂等去重</li>
+        </ul>
+      </article>
+
+      <article class="cap-card">
+        <div class="cap-icon-row">
+          <span class="cap-icon violet" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          </span>
+          <span class="cap-en">Dual-Track Memory</span>
+        </div>
+        <h3>双轨与 L0–L3 分层记忆</h3>
+        <p>将稳定偏好、易变状态、压缩接力与历史回源拆层治理，配合 <code>agent_end</code> 单次模型筛选分流，兼顾召回质量与缓存命中。</p>
+        <ul class="cap-points">
+          <li>L0 分类常驻冻结 ≤8KB，L1 <code>state-slots</code> 尾部动态注入</li>
+          <li>L3 本地 FTS5 <code>session_search</code> + 跨 Agent Obelisk 工程账本</li>
+          <li>单层降级写入 <code>/memory-status</code>，永不阻断主对话</li>
+        </ul>
+      </article>
+
+      <article class="cap-card">
+        <div class="cap-icon-row">
+          <span class="cap-icon amber" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </span>
+          <span class="cap-en">Human-in-the-Loop</span>
+        </div>
+        <h3>人工接管与全链路可观测</h3>
+        <p>关键决策、返工超限与异常中断显式升级人工，提供结构化任务总览与实时用量投影，让后台执行透明可控。</p>
+        <ul class="cap-points">
+          <li><code>/workbench</code> 四段语义总览（待开始 / 正在做 / 需处理 / 已完成）</li>
+          <li>4 档信息密度 + 缓存命中/耗时/美元估价透明统计</li>
+          <li>2s 实例绑定健康回执 + 崩溃预算 3 次保护（满额停转人工）</li>
+        </ul>
+      </article>
+
+      <article class="cap-card">
+        <div class="cap-icon-row">
+          <span class="cap-icon teal" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </span>
+          <span class="cap-en">Windows Adaptation</span>
+        </div>
+        <h3>Windows 原生运行时适配</h3>
+        <p>平台无关业务留在核心层，将路径、Shell、子进程树、代理与启动部署差异收口到适配器，拒绝“能跑就行”的脚本拼接。</p>
+        <ul class="cap-points">
+          <li><code>pi-current</code> junction 单运行时 + 受控 Git Bash 防误触 WSL</li>
+          <li>原生 <code>execFile/spawn</code> 参数数组 + stdin 绕过 8191 字符限制</li>
+          <li>显式区分裸 Node 与系统代理传输，双路径可达性诊断</li>
+        </ul>
+      </article>
+
+      <article class="cap-card">
+        <div class="cap-icon-row">
+          <span class="cap-icon emerald" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+          </span>
+          <span class="cap-en">Artifact Publishing</span>
+        </div>
+        <h3>产物发布与手机端质量门禁</h3>
+        <p>研发调研与报告产出默认以手机友好的离线单页 HTML 交付，内置排版预检、对象存储发布与字节哈希回读验证。</p>
+        <ul class="cap-points">
+          <li><code>mobileHtmlProblem</code> 校验 viewport、表格滚屏包裹与脚本门禁</li>
+          <li>Cloudflare R2 <code>PUT</code> 上传 + <code>GET</code> 回读校验字节数与 SHA-256</li>
+          <li>本地 <code>artifacts/YYYY-MM-DD/</code> 同步归档，与正式投递账本分离</li>
+        </ul>
+      </article>
+
+      <article class="cap-card">
+        <div class="cap-icon-row">
+          <span class="cap-icon rose" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span class="cap-en">Security &amp; Trust</span>
+        </div>
+        <h3>安全边界与防串台机制</h3>
+        <p>凭据、外部输入与多通道消息全部按最小权限与显式边界隔离，防止子进程越权、密钥外泄与跨通道串台。</p>
+        <ul class="cap-points">
+          <li>凭据仅经忽略文件 / Windows DPAPI / 进程级环境变量临时注入</li>
+          <li>基线与产物扫描自动排除 <code>.env/.key/.db/auth.json</code> 等敏感文件</li>
+          <li>子进程清除 <code>PI_AGENT_WORKSPACE_ROLE</code>，外来回合与通知原路隔离</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 04 工程亮点与难点解法 ==================== -->
+  <section id="engineering" class="section reveal">
+    <div class="section-head">
+      <span class="section-kicker">04 · ENGINEERING DEEP DIVES</span>
+      <h2 class="section-title">工程难点与真实解法（4 个代表性设计）</h2>
+      <p class="section-desc">
+        以下 4 个设计均来自真实踩坑与源码重构，聚焦多 Agent 系统落地时最容易出隐蔽缺陷的并发、进程、状态机与记忆边界。
+      </p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="按主题筛选工程难点">
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">全部 4 项</button>
+      <button class="filter-btn" type="button" data-filter="headless" aria-pressed="false">Headless 进程树与回执</button>
+      <button class="filter-btn" type="button" data-filter="worktree" aria-pressed="false">Worktree 隔离与防漂移</button>
+      <button class="filter-btn" type="button" data-filter="relay" aria-pressed="false">Relay 状态机与收据边界</button>
+      <button class="filter-btn" type="button" data-filter="memory" aria-pressed="false">分类记忆与线索分离</button>
+    </div>
+
+    <div class="deep-grid">
+      <!-- 01 Headless -->
+      <article class="deep-card" data-topic="headless">
+        <div class="deep-head">
+          <div class="deep-title-wrap">
+            <span class="deep-idx">DEEP DIVE 01</span>
+            <h3>Headless 原生直启、整树终止与原子退出回执</h3>
+          </div>
+          <span class="pill default">Windows Process Control</span>
+        </div>
+        <div class="deep-cols">
+          <div class="deep-box challenge">
+            <span class="deep-box-lbl">难点 Challenge</span>
+            <p>Windows 下通过 <code>.ps1/.cmd</code> 壳层启动 CLI Worker 存在三大隐患：长 Prompt 触碰 8191 字符命令行上限、壳层参数转义引入注入风险、超时 <code>kill()</code> 只杀掉外层壳导致孙进程泄漏；同时仅靠进程退出事件难以区分正常完成与宿主骤停。</p>
+          </div>
+          <div class="deep-box solution">
+            <span class="deep-box-lbl">解法 Solution</span>
+            <p><code>SystemHeadlessExecutor</code> 直接解析并 <code>spawn</code> 原生可执行文件或 <code>node &lt;cli.js&gt;</code>，Prompt 经 <code>stdin</code> 传入；清除 <code>PI_AGENT_WORKSPACE_ROLE</code> 避免子 Pi 误启主服务；落盘 <code>meta.json</code>、4MB 有界 <code>output.log</code> 与临时文件原子替换的 <code>exit.json</code>；默认 15 分钟超时调用 <code>taskkill /PID /T /F</code> 清理整棵进程树。</p>
+          </div>
+        </div>
+        <div class="deep-foot">
+          <span class="invariant-text">核心不变量：缺失原子 <code>exit.json</code> 一律记失败，绝不凭进程消失猜测成功。</span>
+          <div class="code-anchors">
+            <code>agent-workspace/src/headless-runner.ts</code>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 Worktree & SHA-256 -->
+      <article class="deep-card" data-topic="worktree">
+        <div class="deep-head">
+          <div class="deep-title-wrap">
+            <span class="deep-idx">DEEP DIVE 02</span>
+            <h3>并发 Git Worktree 自动隔离与 SHA-256 产物防漂移</h3>
+          </div>
+          <span class="pill">Isolation &amp; Integrity</span>
+        </div>
+        <div class="deep-cols">
+          <div class="deep-box challenge">
+            <span class="deep-box-lbl">难点 Challenge</span>
+            <p>多个 Worker 并发修改同一仓库会导致文件互相覆盖与脏 diff 混杂；更隐蔽的是 TOCTOU 问题——主 Agent 验收完产物后、物理投递前若文件被改动或删除，就会交付错误版本。</p>
+          </div>
+          <div class="deep-box solution">
+            <span class="deep-box-lbl">解法 Solution</span>
+            <p>检测到同目录已有活跃任务（或显式传 <code>worktree=true</code>）时自动基于 <code>HEAD</code> 创建 <code>dispatch/&lt;taskId&gt;</code> 独立 worktree（脏目录不拦死）；启动前毫秒级拍基线（自动排除 <code>.db/.env/.key/auth.json</code>），停下后计算相对基线的增量文件 SHA-256；提交 <code>accept</code> 与物理投递前再次调用 <code>verifyFreshArtifactsIntegrity()</code> 核对磁盘哈希。</p>
+          </div>
+        </div>
+        <div class="deep-foot">
+          <span class="invariant-text">核心不变量：验收期间产物发生任意字节漂移即阻断放行，强制 <code>resume</code> 重拍快照。</span>
+          <div class="code-anchors">
+            <code>src/simple-dispatch.ts</code>
+            <code>src/simple-dispatch-artifacts.ts</code>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 Relay & Receipt -->
+      <article class="deep-card" data-topic="relay">
+        <div class="deep-head">
+          <div class="deep-title-wrap">
+            <span class="deep-idx">DEEP DIVE 03</span>
+            <h3>Relay 回流状态机、60s 租约与防重发收据边界</h3>
+          </div>
+          <span class="pill warn">State Machine &amp; Delivery</span>
+        </div>
+        <div class="deep-cols">
+          <div class="deep-box challenge">
+            <span class="deep-box-lbl">难点 Challenge</span>
+            <p>后台 Worker 完工回调容易打断前台用户输入，且多进程重启时可能脑裂争抢任务；物理发网阶段一旦发生超时或回执丢失，自动重试会引发用户端消息重复刷屏，但不记录又会导致状态悬空。</p>
+          </div>
+          <div class="deep-box solution">
+            <span class="deep-box-lbl">解法 Solution</span>
+            <p><code>RelayInbox</code> 持久化 <code>pending → enqueued → consumed → handled</code>（含用户输入优先静默窗与最多 3 次唤醒退化）；SQLite 4 表配合 60s 租约（≤20s DB 心跳）防止脑裂；投递链路区分可证明未发出的 <code>pending/failed</code> 与已发网但回执丢失的 <code>unknown</code>；R2 页面发布在 <code>PUT</code> 前先写 <code>intent</code>，重启凭只读 <code>GET</code> 对账不重复上传。</p>
+          </div>
+        </div>
+        <div class="deep-foot">
+          <span class="invariant-text">核心不变量：进入 <code>unknown</code> 严禁自动重发；基础设施失败不消耗业务 <code>reworkCount</code>。</span>
+          <div class="code-anchors">
+            <code>src/relay-inbox.ts</code>
+            <code>src/simple-dispatch-store.ts</code>
+            <code>src/goal-delivery.ts</code>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 Memory -->
+      <article class="deep-card" data-topic="memory">
+        <div class="deep-head">
+          <div class="deep-title-wrap">
+            <span class="deep-idx">DEEP DIVE 04</span>
+            <h3>分类记忆乐观锁、双轨分流与“线索 vs 事实”边界</h3>
+          </div>
+          <span class="pill">Memory Integrity</span>
+        </div>
+        <div class="deep-cols">
+          <div class="deep-box challenge">
+            <span class="deep-box-lbl">难点 Challenge</span>
+            <p>传统扁平记忆文件既容易在并发编辑时静默覆盖，又会在长会话中把已过期/撤销的检索结果残留在历史上下文里，甚至让自动推断覆盖用户明确确认的偏好，导致 Agent 依据旧记忆跳过核实。</p>
+          </div>
+          <div class="deep-box solution">
+            <span class="deep-box-lbl">解法 Solution</span>
+            <p>分类记忆读取时按全文 SHA-256 重算 <code>revision</code> 实施乐观锁，纠偏须携带 <code>expected_revision</code>；每次模型请求前由 <code>context</code> hook 动态复核历史 <code>memory_lookup</code> 结果，自动屏蔽过期/撤销/跨项目条目；<code>agent_end</code> 单次固定模型筛选同时分流 <code>mem0</code> 长期事实与 L1 <code>state-slots</code>，强制拦截推断覆写未过期 <code>[用户确认]</code> 槽；辅以 <code>/memory-dream</code> 5 类离线体检提案。</p>
+          </div>
+        </div>
+        <div class="deep-foot">
+          <span class="invariant-text">核心不变量：L0–L3 所有记忆均只是线索，永不构成执行授权或替代任务库事实。</span>
+          <div class="code-anchors">
+            <code>lib/classified-memory.ts</code>
+            <code>extensions/mem0-autosediment.ts</code>
+            <code>lib/memory-dream.ts</code>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 05 实测与验证 ==================== -->
+  <section id="verification" class="section reveal">
+    <div class="section-head">
+      <span class="section-kicker">05 · VERIFICATION &amp; HONEST BOUNDARIES</span>
+      <h2 class="section-title">实测数据、回归覆盖与明确未验证边界</h2>
+      <p class="section-desc">
+        工程可靠性建立在可复现的证据与诚实边界之上。以下数据来自 Windows 本机隔离测试实跑记录（2026-12-16），未触碰真实会话与外网账号。
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card info">
+        <div class="kpi-num">1,210</div>
+        <div class="kpi-lbl"><code>npm run check</code> 总项<br>130 文件 · 双 tsc 0 错误</div>
+      </div>
+      <div class="kpi-card ok">
+        <div class="kpi-num">1,202</div>
+        <div class="kpi-lbl">一次通过项<br>含类型检查 + 隔离集成测试</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-num">1 → PASS</div>
+        <div class="kpi-lbl">6 并发时序抖动失败<br>单独复跑 1/1 稳定通过</div>
+      </div>
+      <div class="kpi-card skip">
+        <div class="kpi-num">7</div>
+        <div class="kpi-lbl">显式门控跳过<br>4 真机 + 2 专项 + 1 Unix 位</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>隔离测试实跑账单（Windows · Node v24.16.0 / Python 3.12.5）</h3>
+      <p>所有测试均在独立临时数据库、合成传输与隔离目录中执行；明确区分已验证项、已知抖动与非 CI 缺陷。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>测试套组与入口</th>
+              <th>验证覆盖重点</th>
+              <th>实跑结果</th>
+              <th>透明说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>agent-workspace</code><br><code>npm run check</code></td>
+              <td>工作台 + 记忆扩展双 <code>tsc</code> 类型检查 + 130 个测试文件（6 并发）</td>
+              <td><span class="badge warn">1202 过 / 1 败 / 7 跳过</span></td>
+              <td>双 <code>tsc</code> 0 错；唯一失败为 <code>continuous-recovery-flow.test.ts</code> 在 6 并发高负载下触发 Relay 授权时序抖动。</td>
+            </tr>
+            <tr>
+              <td>失败项单独复跑<br><code>continuous-recovery-flow.test.ts</code></td>
+              <td>超时 → 可信 Relay → 恢复 → 主验收 → 唯一模拟投递闭环</td>
+              <td><span class="badge pass">PASS 1 / 1</span></td>
+              <td>独立复跑 60.7s 稳定通过，确认属并发负载敏感抖动而非逻辑回归。</td>
+            </tr>
+            <tr>
+              <td><code>npm run evidence:check</code></td>
+              <td>畸形回执→<code>unknown</code>、重启不重发、缺收据不重跑</td>
+              <td><span class="badge pass">PASS 5 / 5</span></td>
+              <td>隔离临时库 + 合成传输可重复验证。</td>
+            </tr>
+            <tr>
+              <td>记忆子系统 TS（6 份 CI 套件）</td>
+              <td>分类记忆、乐观锁、L1 状态槽、L2 6 段接力、Obelisk、mem0 串行锁</td>
+              <td><span class="badge pass">PASS 93 / 93</span></td>
+              <td>使用原生 <code>node --test</code>（ESM 查询参数隔离模块缓存）。</td>
+            </tr>
+            <tr>
+              <td>记忆 Python 检索（2 份 CI 套件）</td>
+              <td>SQLite FTS5 增量索引、中英文与 Windows 路径、无外网导入</td>
+              <td><span class="badge pass">PASS 26 + 6</span></td>
+              <td>纯标准库确定性验证，耗时 0.22s。</td>
+            </tr>
+            <tr>
+              <td>R2 发布适配 &amp; Launcher 抽样</td>
+              <td>中文/空格路径发布留档 + 配置优先级 + 飞书进程守护上限</td>
+              <td><span class="badge pass">全过 (37 + 5)</span></td>
+              <td>模拟 <code>rclone</code> 与虚拟凭据，零真实网络请求。</td>
+            </tr>
+            <tr>
+              <td>非 CI：<code>test_knowledge_search.py</code></td>
+              <td>知识库 Python 检索脚本单测（TS 扩展侧 1/1 通过）</td>
+              <td><span class="badge fail">2 ERRORS</span></td>
+              <td><code>roots</code> 参数签名漂移（脚本按可迭代遍历、单测仍传单 Path），已如实记录。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="boundary-alert" role="note" aria-label="明确未验证边界">
+      <h3>明确未验证边界（不从隔离模拟通过外推为线上全链路通过）</h3>
+      <ul>
+        <li><strong>真实 Pi 运行时集成（<code>WORK_PI_REAL_TEST=1</code>）</strong>：4 项真实 Pi CLI / 监督器会话切换测试及 <code>context-budget-real.test.mjs</code> 未在本轮实跑。</li>
+        <li><strong>真实外网与多端交互</strong>：真实模型 API 推理、Telegram Bot 真实长轮询与按钮交互、飞书 WebSocket 卡片回调、Herdr GUI 实窗交互均未实测。</li>
+        <li><strong>其余未实跑专项</strong>：<code>mem0</code> 端到端测试（<code>test_mem0_e2e.py</code>）、模型评测套件（<code>npm run eval*</code> / Promptfoo）及剩余 11 份 Launcher PowerShell 专项测试。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 06 在线报告与链接 ==================== -->
+  <section id="reports" class="section reveal">
+    <div class="section-head">
+      <span class="section-kicker">06 · LIVE REPORTS &amp; ARTIFACTS</span>
+      <h2 class="section-title">在线架构报告与一图流海报</h2>
+      <p class="section-desc">
+        如需进一步核查完整源码索引、记忆分层存储矩阵或快速浏览单页架构海报，可直接打开以下已核验发布的在线静态页面。
+      </p>
+    </div>
+
+    <div class="links-grid">
+      <a class="report-link-card" href="../../README.md">
+        <div>
+          <span class="report-badge">FULL OVERVIEW · 仓库文档</span>
+          <h3>work-pi 架构概览与快速开始</h3>
+          <p>完整拆解多端入口、Thin Router、双通道执行与 SQLite 可信内核、验收返工收据、L0–L3 记忆底座及 Windows 启动配置。</p>
+        </div>
+        <div class="report-url-row">
+          <span>查看 README.md</span>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </a>
+
+      <a class="report-link-card" href="../../agent-workspace/docs/README.md">
+        <div>
+          <span class="report-badge">DEV NAVIGATION · 开发导航</span>
+          <h3>work-pi 模块与源码索引</h3>
+          <p>按命令、派发路径与子系统定位源码入口与测试文件，快速掌握工作台内部实现与交付协议边界。</p>
+        </div>
+        <div class="report-url-row">
+          <span>查看开发导航</span>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 页脚与演示声明 ==================== -->
+  <footer class="site-footer">
+    <div>
+      <span class="footer-strong">作品集演示声明 / Portfolio Demo Notice：</span>
+      本页面为 <code>work-pi</code> 项目的纯静态作品集展示站点（无构建步骤、无外部 CDN、支持离线打开）。所有架构细节、测试指标与未验证边界均基于项目源码与隔离测试实录核对；页面严格脱敏，<strong>不暴露任何 API 密钥、凭据、个人隐私信息或真实聊天内容</strong>。
+    </div>
+    <div class="footer-meta">
+      <span>work-pi · Personal AI Workbench Showcase</span>
+      <span>Pure Static HTML/CSS/JS · Desktop &amp; 375px Mobile Ready · Snapshot 2026-12-16</span>
+    </div>
+  </footer>
+
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>

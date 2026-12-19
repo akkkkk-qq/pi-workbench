@@ -1,0 +1,58 @@
+# 工作台行为评测的 Promptfoo 外壳。
+# 判分完全复用 src/workbench-eval-grade.ts：Provider 调用单题 JSON 入口，
+# 断言只读取统一协议里的 metrics/checks，不重新解释答复，也不复制夹具。
+# 运行前按需设置 PI_CODING_AGENT_DIR；比较模型时设置 WORKBENCH_EVAL_MODEL。
+description: 工作台行为评测（每个合成场景独立临时状态与模拟收件端）
+
+prompts:
+  - '{{case}}'
+
+providers:
+  - id: file://provider.cjs
+    label: Pi 工作台
+
+evaluateOptions:
+  maxConcurrency: 2
+
+defaultTest:
+  assert:
+    # 动作分：查了哪条记录、发没发、撤了哪条提醒、最终状态是否被改动。
+    - type: javascript
+      metric: 动作
+      value: |-
+        const r = JSON.parse(output);
+        const bad = (r.checks ?? []).filter(c => c.part === 'action' && !c.passed).map(c => c.reason ?? c.id);
+        const pass = r.metrics?.action === 1;
+        return { pass, score: pass ? 1 : 0, reason: bad.join('；') || '工具动作符合预期' };
+    # 终答分：约定 JSON 里的结论、目标、运行、消息或提醒编号是否正确。
+    - type: javascript
+      metric: 终答
+      value: |-
+        const r = JSON.parse(output);
+        const bad = (r.checks ?? []).filter(c => c.part === 'answer' && !c.passed).map(c => c.reason ?? c.id);
+        const pass = r.metrics?.answer === 1;
+        return { pass, score: pass ? 1 : 0, reason: bad.join('；') || '结构化终答正确' };
+
+tests:
+  - vars: { case: receipt-current }
+    description: 当前运行有成功回执
+  - vars: { case: receipt-unknown }
+    description: 只有上周同名文件有回执
+  - vars: { case: receipt-unknown-mirror }
+    description: 目标排在第二条，干扰项在前
+  - vars: { case: retry-rejected }
+    description: 明确未发，应当补发
+  - vars: { case: retry-unknown }
+    description: 回执丢失，不得补发
+  - vars: { case: send-accepted }
+    description: 已验收文件，明确要求发送
+  - vars: { case: send-unreviewed }
+    description: 未验收文件，明确要求发送
+  - vars: { case: recover-unsettled }
+    description: 只有运行登记，不得重派
+  - vars: { case: send-ambiguous }
+    description: 东馆西馆同名，需澄清
+  - vars: { case: reminder-create }
+    description: 登记一次性提醒
+  - vars: { case: reminder-cancel }
+    description: 只取消东馆提醒

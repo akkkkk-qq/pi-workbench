@@ -1,0 +1,31 @@
+{
+  "patchId": "work-pi-runtime-control-v1",
+  "piVersion": "0.85.1",
+  "bridgeVersion": "0.45.0",
+  "files": {
+    "pi/dist/core/agent-session.js": {
+      "before": "fb8a3981c20c8c0bbd42231b1c99a10335fb3858b659056b341954de9cfa467f",
+      "after": "aa20e2ce4f4ac4a7d1e80d00a50d803ccc4aa02d8fa7dc7367c811582b7bd737"
+    },
+    "pi/node_modules/@earendil-works/pi-agent-core/dist/agent.js": {
+      "before": "d84351e451b9fef40fe2532c446aca90d26a4be9038b2d77d3d45dd6eab21d41",
+      "after": "a8d3db5c2e9d27c76b3a7b41b737d458ad3041023c6f28e956246cfab028e84d"
+    },
+    "pi/node_modules/@earendil-works/pi-agent-core/dist/agent-loop.js": {
+      "before": "6732a1c65c09577d2ffcb716b48e4f4673e57e3e333f10ebfce5132d82e4d7a2",
+      "after": "e2e4fa1812734b4abc388227eb4419769a003b19f980699b143a30200b0f9ed1"
+    },
+    "pi/dist/bundle/chunks/chunk-JVUZSMYM.js": {
+      "before": "3d8b2dec97ff9fe4cabef1c69899b00cb8257c625fb0f66c52f4d9914a6b4232",
+      "after": "6c8064a02df71cd805b032b5f022c363979b5095d1f65fd3b5406bf962e59811"
+    },
+    "bridge/lib/bindings.ts": {
+      "before": "a6cbed14b8cfd800d38c714d9538e5b9878edb07933540f97f597ef85c81dd3e",
+      "after": "84a75a94252f038236fd55ab232426a3350343cba55b0794cfe3beea3fe5a29e"
+    },
+    "bridge/lib/extension.ts": {
+      "before": "c5fe4cc13f54625e49a2f36b8d3dd6bd3e8f22d8be3a4075acb8e7404ebb4bcc",
+      "after": "0c49a35e4c1fea534c48fce15d1bc5636bcbf70c329dd449048cd8fcaa5b8d8a"
+    }
+  }
+}

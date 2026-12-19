@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- 模板来源：作者 Joye Huang 的 terminal-slide-deck skill（https://joyehuang.me，MIT License，见同目录 LICENSE）。
+     这里只把演示用的 12 页换成由 Markdown 生成的页面，并补了报告正文的 .prose 样式。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="work-pi-template:terminal-slide-deck">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; script-src 'unsafe-inline'; img-src https: data:; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="progress"></div>
+
+<div id="deck">
+__SLIDES__
+</div>
+
+<div id="chrome">
+  <span class="counter"><b id="cur">01</b> / <span id="total">__TOTAL__</span></span>
+  <button class="navbtn" id="prev" aria-label="上一页">&#8592;</button>
+  <button class="navbtn" id="next" aria-label="下一页">&#8594;</button>
+  <button class="navbtn" id="fs" aria-label="全屏" title="全屏 (F)">⛶</button>
+</div>
+<div id="hint">← → 翻页 &nbsp;·&nbsp; F / ⛶ 全屏</div>
+
+<script>
+__JS__
+</script>
+</body>
+</html>

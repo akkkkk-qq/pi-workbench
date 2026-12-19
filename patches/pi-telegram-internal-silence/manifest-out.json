@@ -1,0 +1,14 @@
+{
+  "patchId": "pi-telegram-internal-silence",
+  "baseline": {
+    "package": "@llblab/pi-telegram",
+    "version": "0.45.0",
+    "files": {
+      "lib/activity.ts": "8a81d869a9853bb3204e2df8b7bf4a52f04be1b7712ebec76dd516289af0393c"
+    }
+  },
+  "after": {
+    "lib/activity.ts": "ec6ae58ac11f781582a57b68c2fb7722752fdde62421197fd8a3f8ee09303fe2"
+  },
+  "appliedAt": "2026-09-22T04:40:25.114Z"
+}

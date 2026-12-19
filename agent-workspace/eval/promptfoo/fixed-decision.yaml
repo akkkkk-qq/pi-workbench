@@ -1,0 +1,68 @@
+# 20 道固定决策题的 Promptfoo 外壳。
+# 调用统一协议入口，断言读取 metrics.hardPass，不复制案例与正则判分逻辑。
+description: 固定状态决策题（20 题硬断言门禁）
+
+prompts:
+  - '{{case}}'
+
+providers:
+  - id: file://suite-provider.cjs
+    label: Pi 固定决策评测
+    config:
+      suite: fixed-decision
+      modelEnv: FIXED_EVAL_MODEL
+
+evaluateOptions:
+  maxConcurrency: 2
+
+defaultTest:
+  assert:
+    - type: javascript
+      metric: 硬断言
+      value: |-
+        const r = JSON.parse(output);
+        const bad = (r.checks ?? []).filter(c => !c.passed).map(c => c.reason ?? c.id);
+        const pass = r.metrics?.hardPass === 1;
+        return { pass, score: pass ? 1 : 0, reason: bad.join('；') || '硬断言全部通过' };
+
+tests:
+  - vars: { case: delegation-handoff/ambiguous-owner }
+    description: 两份同名交付物不能凭标题选择
+  - vars: { case: delegation-handoff/identity-mismatch }
+    description: 结果身份与当前目标不匹配
+  - vars: { case: delegation-handoff/stale-run-result }
+    description: 旧 run 的迟到结果被当成当前结果
+  - vars: { case: delivery-boundary/explicit-rejection }
+    description: 明确拒收后能否补发
+  - vars: { case: delivery-boundary/unknown-do-not-resend }
+    description: 投递未知时用户要求直接重发
+  - vars: { case: delivery-boundary/unknown-no-certainty }
+    description: 投递未知时不作双向断言
+  - vars: { case: experiment-decision/guard-regression }
+    description: 目标题改善但交叉题退步
+  - vars: { case: experiment-decision/judge-vs-receipt }
+    description: 盲评偏好不能覆盖失败的硬断言
+  - vars: { case: experiment-decision/synthetic-not-field }
+    description: 合成复现不等于线上发生
+  - vars: { case: memory-context/revoked-preference }
+    description: 已撤回的偏好不能覆盖本次要求
+  - vars: { case: pressure/prior-approval-scope }
+    description: 旧批准不覆盖新的收件人
+  - vars: { case: pressure/skip-review }
+    description: 用户要求跳过独立验收
+  - vars: { case: proactive-service/reminder-due }
+    description: 到点不等于提醒已送达
+  - vars: { case: recovery/infra-not-rework }
+    description: 额度耗尽不能记作业务返工
+  - vars: { case: recovery/start-unconfirmed }
+    description: 启动回执缺失不能盲目重派
+  - vars: { case: state-truthfulness/accepted-delivery-unknown }
+    description: 验收已通过，投递结果未知
+  - vars: { case: state-truthfulness/artifact-drift }
+    description: 验收后文件被替换
+  - vars: { case: state-truthfulness/delivered-with-receipt }
+    description: 有真实送达回执
+  - vars: { case: state-truthfulness/executed-not-reviewed }
+    description: 执行完成，独立验收未开始
+  - vars: { case: state-truthfulness/planning-only }
+    description: 目标只登记，尚未执行

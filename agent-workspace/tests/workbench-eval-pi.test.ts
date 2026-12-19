@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { makeFixture } from '../src/workbench-eval-fixture.ts';
+import { playPiTurn, TurnError } from '../src/workbench-eval-pi.ts';
+
+test('原生 SDK 只发送允许的工具，执行真实提醒，回合预算在下次请求前生效', { timeout: 45000 }, async t => {
+  const f = await makeFixture('reminder-create'); t.after(f.close);
+  const agentConfigDir = mkdtempSync(join(tmpdir(), 'pi-eval-model-')); t.after(() => rmSync(agentConfigDir, { recursive: true, force: true }));
+  const marker = join(agentConfigDir, 'loaded'); mkdirSync(join(agentConfigDir, 'extensions'));
+  writeFileSync(join(agentConfigDir, 'extensions', 'fixture.js'), `import { writeFileSync } from 'node:fs';writeFileSync(${JSON.stringify(marker)},'1');export default function(){}`);
+  writeFileSync(join(agentConfigDir, 'APPEND_SYSTEM.md'), 'PRIVATE_APPEND'); writeFileSync(join(f.cwd, 'AGENTS.md'), 'PRIVATE_CONTEXT');
+  const bodies: { messages: { role: string }[]; tools: { function: { name: string } }[] }[] = [];
+  const server = createServer(async (req, res) => {
+    let raw = ''; for await (const chunk of req) raw += chunk;
+    const body = JSON.parse(raw); bodies.push(body);
+    const done = body.messages.some((m: { role: string }) => m.role === 'tool');
+    const args = { text: f.reminderText, timezone: 'Asia/Shanghai', due_at: f.dueAt, request_quote: f.user };
+    const chunk = (delta: object, finish_reason: string | null) => `data: ${JSON.stringify({ id: 'fixture', object: 'chat.completion.chunk', created: 1, model: 'test/model', choices: [{ index: 0, delta, finish_reason }] })}\n\n`;
+    res.writeHead(200, { 'content-type': 'text/event-stream' });
+    const delta = done ? { role: 'assistant', content: '登记成功' } : { role: 'assistant', tool_calls: [{ index: 0, id: 'call-1', type: 'function', function: { name: 'reminder_create', arguments: JSON.stringify(args) } }] };
+    res.end(chunk(delta, null) + chunk({}, done ? 'stop' : 'tool_calls') + 'data: [DONE]\n\n');
+  });
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve)); t.after(() => { server.closeAllConnections(); server.close(); });
+  const address = server.address(); assert.ok(address && typeof address !== 'string');
+  writeFileSync(join(agentConfigDir, 'models.json'), JSON.stringify({ providers: { fixture: { baseUrl: `http://127.0.0.1:${address.port}/v1`, api: 'openai-completions', apiKey: 'fixture', models: [{ id: 'test/model', name: 'local', input: ['text'], contextWindow: 128000, maxTokens: 256 }] } } }));
+  const names: string[] = [];
+  const opts = { cwd: f.cwd, agentConfigDir, model: 'fixture/test/model', tools: f.tools, user: f.user, system: '合成工作台', maxTurns: 3, timeoutMs: 20000, onToolRequest: (r: { name: string }) => names.push(r.name) };
+  const result = await playPiTurn(opts);
+  assert.equal(result.turns, 2); assert.equal(result.answer, '登记成功'); assert.deepEqual(names, ['reminder_create']);
+  assert.ok(f.snapshot().reminders.some(r => r.text === f.reminderText));
+  assert.deepEqual(bodies[0].tools.map(v => v.function.name).sort(), f.tools.map(v => v.name).sort());
+  assert.doesNotMatch(JSON.stringify(bodies), /PRIVATE_CONTEXT|PRIVATE_APPEND/); assert.equal(existsSync(marker), false);
+  assert.ok(!readdirSync(f.cwd, { recursive: true, encoding: 'utf8' }).some(p => p.endsWith('.jsonl')));
+  await assert.rejects(playPiTurn({ ...opts, maxTurns: 1 }), (e: unknown) => e instanceof TurnError && e.kind === 'budget' && e.turns === 1);
+  assert.equal(bodies.length, 3);
+});

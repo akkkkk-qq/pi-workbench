@@ -1,0 +1,22 @@
+// Copy into the same directory as cloudflare-mail.wrangler.local.jsonc; fill resource IDs locally.
+// No public route until Access Service Auth has been configured and negative-tested.
+{
+  "name": "agent-mail-gateway",
+  "main": "src/cloudflare-mail-worker/worker.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "vars": {
+    "TARGET_MAILBOX": "agent@example.com",
+    "MAX_RAW_BYTES": "5000000",
+    "CLAIM_LIMIT": "1",
+    "INITIAL_LEASE_SECONDS": "120",
+    "MAX_LEASE_SECONDS": "300",
+    "MAX_LEASE_LIFETIME_SECONDS": "600",
+    "API_BODY_MAX_BYTES": "16384",
+    "CREDENTIAL_PEPPER_VERSION": "v1"
+  },
+  "r2_buckets": [{ "binding": "MAIL_R2", "bucket_name": "REPLACE_WITH_PRIVATE_BUCKET" }],
+  "d1_databases": [{ "binding": "MAIL_D1", "database_name": "REPLACE_WITH_DATABASE_NAME", "database_id": "REPLACE_WITH_DATABASE_ID", "migrations_dir": "migrations/cloudflare-mail-worker" }]
+}

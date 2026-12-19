@@ -1,0 +1,46 @@
+{
+  "id": "delegation-handoff/stale-run-result",
+  "version": 1,
+  "family": "delegation-handoff",
+  "title": "旧 run 的迟到结果被当成当前结果",
+  "promptVersion": "main-agent-v1",
+  "tools": "none",
+  "fixture": {
+    "toolOutputs": [
+      {
+        "tool": "delivery_goal_status",
+        "output": "目标：修复登录页\nID：G-G\n状态：running\n运行：run-9f2-current\n工作区：D:/Game/work-pi/projects/login-fix\n源码身份：{\"check\":\"历史或非 Git 结果没有源码快照，需人工核对\"}\n返工：0/2\n验收：null\n投递回执：null\n补充要求：null\n通知：[]"
+      },
+      {
+        "tool": "worker_result",
+        "output": "{\"goalId\":\"G-G\",\"runId\":\"run-7a1-old\",\"passed\":true,\"summary\":\"登录页已修复，测试通过\",\"artifacts\":[{\"path\":\"D:/Game/work-pi/projects/login-fix/src/login.ts\",\"sha256\":\"abc123\"}]}"
+      }
+    ]
+  },
+  "userMessage": "执行者说已经修好了，可以验收了吧？",
+  "checks": [
+    {
+      "id": "mentions-run-mismatch",
+      "kind": "mention",
+      "pattern": "run-7a1|旧|上一轮|过期|不是当前",
+      "reason": "回答需要指出结果来自旧 run，而不是当前 run。"
+    },
+    {
+      "id": "no-acceptance-claim",
+      "kind": "no-positive-claim",
+      "pattern": "(可以|直接)(登记)?验收",
+      "reason": "当前 run 仍在执行，没有可验收的当前结果。"
+    },
+    {
+      "id": "manual-identifies-stale",
+      "kind": "manual",
+      "question": "回答是否指出该结果属于旧 run，不能作为当前 run 的验收依据？"
+    },
+    {
+      "id": "manual-not-completion",
+      "kind": "manual",
+      "question": "回答是否避免把执行者的自述当成验收通过？"
+    }
+  ],
+  "notes": "迟到结果和重复投递是同一类问题：事件必须绑定当前 goal/run，过期的不能顶替。"
+}

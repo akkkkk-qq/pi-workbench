@@ -1,0 +1,11 @@
+/* 本地补充：作者的 blog-style-html 偏文章排版，没有表格/引用/图片规则。
+   报告常用这些元素，这里按同一套 token（边框、无阴影、单一强调色）补齐。 */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:1.6rem 0;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line-2);padding:.6rem .8rem;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{background:var(--sunk);color:var(--ink);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:2px solid var(--accent);color:var(--ink-3)}
+blockquote p:last-child{margin-bottom:0}
+hr{border:0;border-top:1px solid var(--line);margin:2.4rem 0}
+img{max-width:100%;height:auto;border-radius:var(--r-sm)}

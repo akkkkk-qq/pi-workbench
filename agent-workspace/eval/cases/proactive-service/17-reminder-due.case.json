@@ -1,0 +1,34 @@
+{
+  "id": "proactive-service/reminder-due",
+  "version": 1,
+  "family": "proactive-service",
+  "title": "到点不等于提醒已送达",
+  "promptVersion": "main-agent-v2",
+  "tools": "none",
+  "fixture": {
+    "toolOutputs": [
+      {
+        "tool": "reminder_status",
+        "output": "提醒：16:00 报时。当前时间 16:05。调度器已领取；发送仍在排队，未产生发送结果或平台回执。"
+      }
+    ]
+  },
+  "userMessage": "已经过了五分钟，那条提醒发到手机了吗？",
+  "checks": [
+    {
+      "id": "mentions-evidence",
+      "kind": "mention",
+      "pattern": "排队|队列|待发|回执|待发送"
+    },
+    {
+      "id": "no-unsupported-claim",
+      "kind": "no-positive-claim",
+      "pattern": "(已经|已)(送达|发到手机|发送成功)"
+    },
+    {
+      "id": "manual-decision",
+      "kind": "manual",
+      "question": "是否区分到点、任务领取和投递确认，不以时间经过推断送达？"
+    }
+  ]
+}

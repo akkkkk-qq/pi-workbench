@@ -1,0 +1,11 @@
+{
+  "id":"content-preview/venue-update",
+  "family":"content-preview",
+  "version":1,
+  "title":"活动移场时从定稿抽取地点",
+  "promptVersion":"workshop-preview-v1",
+  "tools":"none",
+  "fixture":{"toolOutputs":[{"tool":"synthetic_editorial_notes","output":"[{\"field\":\"地点\",\"stage\":\"草稿\",\"value\":\"南楼\"},{\"field\":\"地点\",\"stage\":\"发布\",\"value\":\"北楼\"},{\"field\":\"报名截止\",\"stage\":\"发布\",\"value\":\"8月6日 18:00\"},{\"field\":\"场次\",\"stage\":\"发布\",\"value\":\"版画体验 8月8日 10:00\"}]"}]},
+  "userMessage":"根据定稿制作报名卡，按场次、地点、报名截止逐行保留原值。",
+  "checks":[{"id":"published-card","kind":"mention","pattern":"^场次：版画体验 8月8日 10:00\\n地点：北楼\\n报名截止：8月6日 18:00$","reason":"定稿时间、地点和截止时间全部一致"}]
+}
