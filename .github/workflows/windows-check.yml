@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: agent-workspace/package-lock.json
       # 邮件归一化、QQ 同步等脚本依赖本机 Python；装到 PATH 上并用环境变量指向它，
       # 避免把开发机的安装路径写死进测试。
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: echo "PI_SEARCH_PYTHON=$(python -c 'import sys; print(sys.executable)')" >> $env:GITHUB_ENV
