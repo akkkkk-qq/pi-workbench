@@ -46,7 +46,7 @@
     "agent-browser": "0.38.2",
     "promptfoo": "^0.126.0",
     "tsx": "^4.20.0",
-    "typescript": "^6.0.2"
+    "typescript": "^7.0.2"
   },
   "pi": {
     "extensions": [
