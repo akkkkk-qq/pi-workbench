@@ -42,7 +42,7 @@
     "@earendil-works/pi-coding-agent": "1.4.0",
     "@llblab/pi-telegram": "^0.44.0",
     "@sinclair/typebox": "^0.34.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "agent-browser": "0.38.2",
     "promptfoo": "^0.126.0",
     "tsx": "^4.20.0",
