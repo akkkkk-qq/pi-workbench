@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "typeRoots": ["../agent-workspace/node_modules/@types"]
+  },
+  "include": [
+    "extensions/pi-session-search.ts", "extensions/session-recap.ts",
+    "extensions/memory-inject/index.ts", "extensions/mem0-autosediment.ts",
+    "lib/*.ts"
+  ]
+}

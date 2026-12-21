@@ -1,0 +1,64 @@
+{
+  "$comment": "记忆子系统配置模板（不含任何密钥）。运行 ./launcher/init-config.ps1 或复制为 memory-config.json 后按需修改。优先级：环境变量 > 本文件 > 默认值。",
+  "search": {
+    "python": "python",
+    "script": "",
+    "sessionsDir": "",
+    "dbPath": "",
+    "indexTimeoutMs": 120000,
+    "searchTimeoutMs": 30000,
+    "backgroundIndex": true,
+    "backgroundMinIntervalMs": 30000
+  },
+  "recap": {
+    "injectPrompt": false
+  },
+  "mem0": {
+    "$comment": "默认关闭，按 .pi-agent/README-memory.md 安装 Python venv 与 mem0-config.json 后将 enabled 改为 true。",
+    "enabled": false,
+    "python": "__WORKSPACE_ROOT__/.runtime/mem0-venv/Scripts/python.exe",
+    "cli": "",
+    "configPath": "",
+    "userId": "default",
+    "dataDir": "__WORKSPACE_ROOT__/.pi-agent/mem0-data",
+    "timeoutMs": 60000,
+    "extraEnv": {
+      "FASTEMBED_CACHE_PATH": "__WORKSPACE_ROOT__/.runtime/fastembed-cache",
+      "MEM0_TELEMETRY": "False",
+      "ANONYMIZED_TELEMETRY": "False"
+    }
+  },
+  "recall": {
+    "budgetMs": 12000,
+    "maxItems": 8,
+    "maxItemChars": 200,
+    "maxTotalChars": 1200,
+    "minScore": 0.3,
+    "impressionThreshold": 0.3,
+    "confidentThreshold": 0.4,
+    "mode": "cue"
+  },
+  "sediment": {
+    "$comment": "开启自动沉淀前请指向可用的 OpenAI 兼容端点与模型，并通过 WORKPI_AUTOSEDIMENT_API_KEY 或 OPENAI_API_KEY 提供密钥。",
+    "baseUrl": "https://api.openai.com/v1",
+    "model": "gpt-4.1-mini",
+    "timeoutMs": 60000,
+    "notifyTelegram": false
+  },
+  "recallGate": {
+    "provider": "vercel-gateway",
+    "mode": "off",
+    "timeoutMs": 1500,
+    "skipChoiceConfidence": 0.85,
+    "skipNeedsSemanticRecall": 0.15
+  },
+  "autoSediment": false,
+  "obelisk": {
+    "$comment": "可选跨 Agent 工程账本（@obelisk-apps/cli），安装后将 enabled 改为 true。",
+    "enabled": false,
+    "cli": "__WORKSPACE_ROOT__/.runtime/obelisk-cli/node_modules/@obelisk-apps/cli/dist/cli/src/obelisk.js",
+    "home": "__WORKSPACE_ROOT__/.runtime/obelisk",
+    "queryTimeoutMs": 30000,
+    "buildTimeoutMs": 180000
+  }
+}

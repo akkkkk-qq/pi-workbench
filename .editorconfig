@@ -1,0 +1,21 @@
+# 跨编辑器格式约定（避免无意义的缩进与行尾差异）
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.py]
+indent_size = 4
+
+[*.md]
+# Markdown 行尾双空格有强制换行语义，不自动裁剪
+trim_trailing_whitespace = false
+
+[*.{ps1,psm1,psd1,cmd,bat}]
+# Windows 脚本统一使用 CRLF，避免 cmd/PowerShell 解析异常
+end_of_line = crlf

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "work-pi-webhook-edge",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "vars": {
+    "APPLY_SOURCE": "edge-apply-form",
+    "PUBLISH_SOURCE": "edge-publish-hook",
+    "ALLOWED_ORIGIN": "https://example.com"
+  }
+  // 以下敏感值通过 `wrangler secret put` 写入，禁止提交到仓库：
+  // - TARGET_WEBHOOK_URL: Cloudflare Tunnel 映射到本机 127.0.0.1:8787/webhook 的 HTTPS 地址
+  // - WORK_PI_WEBHOOK_SECRET: 与本机 .pi-agent/local-secrets.env 一致的 PI_AGENT_WEBHOOK_SECRET（>=32 字符）
+  // - PUBLISH_BEARER_TOKEN: GitHub Actions / Pages 部署钩子调用 POST /publish 的 Bearer 凭据
+}

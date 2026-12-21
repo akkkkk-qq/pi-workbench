@@ -1,0 +1,44 @@
+# 自动发布静态作品集展示页（demo/work-pi-showcase）到 GitHub Pages。
+# 仅在 main 分支展示页或本工作流变更时自动触发，也支持手动 workflow_dispatch。
+name: deploy-pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'demo/work-pi-showcase/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+# 允许单个部署完整落盘，避免并发触发中断正在发布的页面版本。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    name: Deploy Showcase to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload showcase artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo/work-pi-showcase
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

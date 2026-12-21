@@ -1,0 +1,19 @@
+{
+  "$comment": "仅用于本地类型检查记忆子系统扩展（jiti 运行时不需要构建）。tsc -p .pi-agent/tsconfig.typecheck.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "typeRoots": ["../agent-workspace/node_modules/@types"],
+    "paths": {
+      "@earendil-works/pi-coding-agent": ["../agent-workspace/node_modules/@earendil-works/pi-coding-agent/dist/index.d.ts"],
+      "@sinclair/typebox": ["../agent-workspace/node_modules/@sinclair/typebox/build/cjs/index.d.ts"]
+    }
+  },
+  "include": ["extensions/knowledge-search.ts", "extensions/pi-session-search.ts", "extensions/session-recap.ts", "extensions/memory-inject/index.ts", "extensions/mem0-autosediment.ts", "extensions/context-budget.ts", "lib/*.ts", "scripts/*.ts"]
+}

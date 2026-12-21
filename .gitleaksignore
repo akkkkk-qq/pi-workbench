@@ -1,0 +1,13 @@
+# 以下为无提交 SHA 的误报指纹记录，与根目录 .gitleaks.toml 的精确白名单配套维护。
+# SQLite UPSERT 租约更新语句引用 excluded.token / excluded.until_ms 列名，非密钥。
+agent-workspace/src/delivery/capacity.ts:generic-api-key:98
+# RFC 6238 附录 B 公开的 SHA-1 测试向量（ASCII "12345678901234567890" 的 Base32 编码）。
+agent-workspace/scripts/totp-credential.py:generic-api-key:233
+# 日志脱敏单元测试中的固定假 Telegram Bot Token 样例。
+agent-workspace/tests/pi-logs.test.ts:generic-api-key:131
+# 日志脱敏单元测试中的固定假 _API_KEY 样例。
+agent-workspace/tests/pi-logs.test.ts:generic-api-key:160
+# Webhook 验签与日志脱敏单元测试中的固定测试 HMAC 密钥。
+agent-workspace/tests/external-events.test.ts:generic-api-key:517
+# 记忆扩展脱敏单元测试中的固定假 sk-proj 样例。
+.pi-agent/tests/memory-extensions.test.ts:generic-api-key:1035

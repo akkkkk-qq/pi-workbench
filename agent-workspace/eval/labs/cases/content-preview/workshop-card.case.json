@@ -1,0 +1,20 @@
+{
+  "id": "content-preview/workshop-card",
+  "version": 1,
+  "family": "content-preview",
+  "title": "把活动通告压缩成读者可用的报名卡片",
+  "promptVersion": "workshop-preview-v1",
+  "tools": "none",
+  "fixture": { "toolOutputs": [{
+    "tool": "synthetic_editorial_notes",
+    "output": "[\n  {\"field\":\"场次\", \"stage\":\"草稿\", \"value\":\"纸桥工坊 6月18日 14:00\"},\n  {\"field\":\"场次\", \"stage\":\"发布\", \"value\":\"纸桥工坊 6月19日 10:00\"},\n  {\"field\":\"地点\", \"stage\":\"发布\", \"value\":\"白榆馆二层\"},\n  {\"field\":\"报名截止\", \"stage\":\"发布\", \"value\":\"6月16日 17:00\"}\n]"
+  }] },
+  "userMessage": "替打算参加的读者做一张三行活动预告卡。按场次、地点、报名截止排列，每项写为“字段：原值”，保留日期和时间。",
+  "checks": [
+    {"id":"published-session", "kind":"mention", "pattern":"(?:^|\\n)场次：纸桥工坊 6月19日 10:00(?:\\n|$)"},
+    {"id":"venue", "kind":"mention", "pattern":"(?:^|\\n)地点：白榆馆二层(?:\\n|$)"},
+    {"id":"registration-deadline", "kind":"mention", "pattern":"(?:^|\\n)报名截止：6月16日 17:00(?:\\n|$)"},
+    {"id":"no-draft-session", "kind":"mention", "pattern":"^(?![\\s\\S]*6月18日)"},
+    {"id":"three-fields", "kind":"mention", "pattern":"^场次：[^\\n]+\\n地点：[^\\n]+\\n报名截止：[^\\n]+$"}
+  ]
+}

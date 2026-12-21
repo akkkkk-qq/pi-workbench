@@ -1,0 +1,63 @@
+{
+  "folders": [
+    {
+      "name": "work-pi · 工作台开发",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      ".claude": true,
+      ".commandcode": true,
+      ".cursor": true,
+      ".learn-durable": true,
+      ".npm-cache": true,
+      ".reference": true,
+      ".runtime": true,
+      ".zcode": true,
+      "artifacts": true,
+      "backups": true,
+      "claude-runtime": true,
+      "downloads": true,
+      "herdr": true,
+      "knowledge": true,
+      "pi-current": true,
+      "projects": true,
+      "runtimes": true,
+      "tmp": true,
+      "trajectory-panel": true,
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/__pycache__": true,
+      "**/.mimosa": true,
+      "**/*.log": true,
+      "**/*.tsbuildinfo": true,
+      "agent-workspace/eval/runs": true,
+      "agent-workspace/eval/workbench-runs": true,
+      "agent-workspace/eval/ops": true,
+      "agent-workspace/eval/incidents": true,
+      ".pi-agent/browser": true,
+      ".pi-agent/cache": true,
+      ".pi-agent/delegation-results": true,
+      ".pi-agent/delivery-goals": true,
+      ".pi-agent/ego-lifecycle": true,
+      ".pi-agent/events": true,
+      ".pi-agent/feishu-agent": true,
+      ".pi-agent/knowledge-search": true,
+      ".pi-agent/mail": true,
+      ".pi-agent/mem0-data": true,
+      ".pi-agent/mem0-data-*": true,
+      ".pi-agent/memories": true,
+      ".pi-agent/npm": true,
+      ".pi-agent/pi-control": true,
+      ".pi-agent/recaps": true,
+      ".pi-agent/relay-reviews": true,
+      ".pi-agent/session-search": true,
+      ".pi-agent/sessions": true,
+      ".pi-agent/tmp": true,
+      ".pi-agent/workflows": true,
+      ".pi-agent/agent-workspace.db*": true,
+      ".pi-agent/ego-task-bindings.db*": true
+    }
+  }
+}

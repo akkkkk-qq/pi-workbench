@@ -1,0 +1,32 @@
+{
+  "theme": "dark",
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-4.1",
+  "defaultThinkingLevel": "low",
+  "shellPath": "__GIT_BASH_PATH__",
+  "packages": [
+    "npm:@llblab/pi-telegram",
+    "__WORKSPACE_ROOT__/agent-workspace"
+  ],
+  "extensions": [
+    "__WORKSPACE_ROOT__/.pi-agent/extensions/windows-bash-path.ts",
+    "__WORKSPACE_ROOT__/.pi-agent/extensions/empty-reply-guard.ts",
+    "__WORKSPACE_ROOT__/.pi-agent/extensions/knowledge-search.ts",
+    "__WORKSPACE_ROOT__/.pi-agent/extensions/memory-inject",
+    "__WORKSPACE_ROOT__/.pi-agent/extensions/mem0-autosediment.ts",
+    "__WORKSPACE_ROOT__/.pi-agent/extensions/session-recap.ts",
+    "__WORKSPACE_ROOT__/.pi-agent/extensions/pi-session-search.ts",
+    "__WORKSPACE_ROOT__/.pi-agent/extensions/context-budget.ts"
+  ],
+  "retry": {
+    "enabled": true,
+    "maxRetries": 5,
+    "baseDelayMs": 2000
+  },
+  "quietStartup": true,
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 16384,
+    "keepRecentTokens": 20000
+  }
+}

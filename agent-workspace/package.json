@@ -1,0 +1,63 @@
+{
+  "name": "pi-agent-workspace",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Mobile agent operations and auditable work history for Pi, Herdr, and Telegram.",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "typecheck:memory": "tsc -p ../.pi-agent/tsconfig.typecheck.json",
+    "test": "tsx --import ./tests/helpers/isolated-environment.mjs --test --test-concurrency=6 tests/*.test.ts",
+    "check": "npm run typecheck && npm run typecheck:memory && npm test",
+    "ego:binding": "node scripts/ego-task-binding.mjs",
+    "evidence:check": "tsx src/evidence-check.ts",
+    "eval": "tsx src/eval-runner.ts",
+    "eval:all": "node --import tsx eval/all.ts",
+    "agentops": "tsx src/agentops.ts",
+    "eval:agentops": "node --import tsx eval/agentops-quality/run.ts",
+    "eval:workbench": "tsx src/workbench-eval.ts",
+    "eval:harness": "tsx src/harness-eval.ts",
+    "eval:memory": "tsx src/memory-eval.ts",
+    "eval:promptfoo": "promptfoo eval -c eval/promptfoo/promptfooconfig.yaml --no-cache",
+    "eval:fixed:promptfoo": "promptfoo eval -c eval/promptfoo/fixed-decision.yaml --no-cache",
+    "eval:harness:promptfoo": "promptfoo eval -c eval/promptfoo/harness.yaml --no-cache",
+    "eval:full-tasks:model": "node --import tsx eval/full-tasks/model-run.ts",
+    "eval:full-tasks:promptfoo": "promptfoo eval -c eval/promptfoo/full-tasks.yaml --no-cache",
+    "eval:full-tasks": "node --import tsx eval/full-tasks/run.ts",
+    "eval:promptfoo:view": "promptfoo view"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.84.4",
+    "@llblab/pi-telegram": ">=0.44.0",
+    "@sinclair/typebox": ">=0.34.0"
+  },
+  "dependencies": {
+    "marked": "^18.0.9"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.4.0",
+    "@llblab/pi-telegram": "^0.44.0",
+    "@sinclair/typebox": "^0.34.0",
+    "@types/node": "^24.0.0",
+    "agent-browser": "0.38.2",
+    "promptfoo": "^0.126.0",
+    "tsx": "^4.20.0",
+    "typescript": "^6.0.2"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "files": [
+    "src/",
+    "templates/",
+    "README.md",
+    "scripts/",
+    "README-browser.md"
+  ]
+}

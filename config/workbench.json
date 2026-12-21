@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "work-pi",
+  "crashRecovery": { "enabled": true, "budget": 3, "backoffMs": 2000 },
+  "execution": { "maxConcurrent": 4, "defaultDispatchMode": "herdr-direct" },
+  "dispatch": {
+    "mode": "simple",
+    "defaultMode": "headless",
+    "legacyTools": "readonly",
+    "workers": {
+      "coding": "claude",
+      "general": "pi"
+    },
+    "fallback": ["codex", "pi"],
+    "defaultWorktree": false
+  },
+  "herdr": {
+    "mode": "disabled",
+    "readyTimeoutMs": 15000
+  },
+  "feishu": {
+    "mode": "off"
+  }
+}

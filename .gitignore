@@ -1,0 +1,215 @@
+# ============================================================
+# SENSITIVE FILES - NEVER commit secrets, tokens, or API keys
+# ============================================================
+
+# Authentication, credentials & machine-local configs (catch all locations)
+**/auth.json
+**/mcp-auth.json
+# Machine-local configs & personal data (templates are tracked as *.example.*)
+.pi-agent/mcp.json
+.pi-agent/notion.json
+.pi-agent/settings.json
+.pi-agent/memory-config.json
+.pi-agent/models.json
+.pi-agent/memory.md
+.pi-agent/user.md
+.pi-agent/runner-model.json
+**/telegram.json
+!**/telegram.example.json
+
+# Claude local settings (contains absolute paths)
+.claude/
+
+# ============================================================
+# RUNTIME DATA - generated at runtime, not source code
+# ============================================================
+
+# Agent runtime databases
+.pi-agent/agent-workspace.db
+.pi-agent/agent-workspace.db-shm
+.pi-agent/agent-workspace.db-wal
+
+# Agent session data, caches, temp files
+.pi-agent/sessions/
+.pi-agent/cache/
+.pi-agent/tmp/
+.pi-agent/npm/
+.pi-agent/models-store.json
+.pi-agent/recaps/
+.pi-agent/workflows/
+.pi-agent/delivery-goals/
+.pi-agent/delegation-results/
+.pi-agent/relay-reviews/
+
+# Memory subsystem runtime data (index db, mem0 vector store, state slots)
+.pi-agent/session-search/
+.pi-agent/mem0-data/
+.pi-agent/memories/
+.pi-agent/state-slots.json
+.pi-agent/state-slots.json.lock
+.pi-agent/memories-archive-*/
+.pi-agent/.memories-stage-*/
+# mem0 整库重建的操作留存与旧维度数据目录（含回灌脚本，机器本地）
+.pi-agent/mem0-data-backup-*/
+.pi-agent/mem0-data-old-*/
+# mem0 config may reference credentials — never commit (example is committed)
+.pi-agent/mem0-config.json
+
+# Local secrets loaded by run-pi-main.ps1 — NEVER commit (KEY=VALUE per line)
+.pi-agent/local-secrets.env
+**/local-secrets.env
+*.env.local
+
+# rtk-agents 工具写入的运行时标记（内容为实例名，机器本地）
+.pi-agent/extensions/.rtk-agents
+
+# 本机 agent 工具状态（Mimosa hook、ZCode 本地配置）
+.mimosa/
+.zcode/
+
+# Runtime directory (PIDs, launcher backups, etc.)
+.runtime/
+
+# ============================================================
+# REFERENCE CODE (contains embedded git repos)
+# ============================================================
+
+.reference/
+
+# ============================================================
+# LARGE BINARIES & INSTALLERS
+# ============================================================
+
+# Herdr binary (~24MB) and Windows conpty
+herdr/herdr.exe
+herdr/conpty/
+herdr/THIRD-PARTY-NOTICES/
+
+# Bundled tool binaries (fd.exe, rg.exe)
+.pi-agent/bin/
+
+# Downloads (installer .exe files)
+downloads/
+
+# Backups
+backups/
+
+# ============================================================
+# DEPENDENCIES & CACHES
+# ============================================================
+
+# npm cache
+.npm-cache/
+
+# Node modules (all subdirectories)
+**/node_modules/
+
+# Runtime node installations
+pi-runtime/
+claude-runtime/
+
+# Pi runtime installs (code, not source) and the junction pointing into them
+runtimes/
+pi-current/
+
+# ============================================================
+# INDEPENDENT GIT REPOS (managed separately)
+# ============================================================
+
+trajectory-panel/
+# Patched pi-telegram checkout (own git repo with fork remote; synced by
+# vendor/sync-pi-telegram.mjs — never vendored into this repo)
+vendor/pi-telegram/
+
+# ============================================================
+# BUILD OUTPUT
+# ============================================================
+
+# Build artifacts
+**/dist/
+
+# ============================================================
+# OS & EDITOR FILES
+# ============================================================
+
+Thumbs.db
+.DS_Store
+*.log
+# Disposable Markdown search index (contains article text).
+.pi-agent/knowledge-search/
+# Python 字节码缓存（覆盖各子目录 scripts / tests）
+**/__pycache__/
+*.py[cod]
+.pi-agent/mail/
+# 本机 DPAPI 加密凭据（TOTP 密钥等），机器本地，绝不提交
+.pi-agent/credentials/
+.pi-agent/events/
+agent-workspace/cloudflare-mail.wrangler.local.jsonc
+.pi-agent/pi-control/
+
+# ============================================================
+# LOCAL WORKSPACE ARTIFACTS - local only, never published
+# ============================================================
+
+# Root scratch/verification output (SQLite dbs, evidence jsonl, logs)
+/tmp/
+
+# 委派与验收的临时运行输出（不入库）
+agent-workspace/delegation-results/
+agent-workspace/acceptance-reports/
+
+# Local agent tooling state (machine-specific permissions, taste, scratchpad)
+.commandcode/
+
+# Pre-change script backups
+*.bak
+*.bak-*
+
+# Local-only knowledge copies (third-party articles kept for search, not for
+# publication - see the collection notes inside each file)
+/knowledge/
+
+# 本机浏览器 profile 与 Bot/浏览器账号绑定（machine-local，不入库）
+.pi-agent/browser/
+.pi-agent/ego-lifecycle/
+.pi-agent/browser-routing.json
+.pi-agent/ego-task-bindings.db*
+
+# 临时探针、本地配置备份与运行时回执（不入库）
+*.before-magpie
+/reminder-receipt-*.json
+.pi-agent/r2-upload.env
+artifacts/
+
+# 飞书本地凭据、配对信息与运行记录
+.pi-agent/feishu-agent/
+
+.pi-agent/page-publishing.json
+
+# ============================================================
+# 本机杂物 - 只在这台机器存在，不参与版本管理
+# ============================================================
+
+# 编辑器与学习工具的本地状态
+.cursor/
+.learn-durable/
+
+# Agent 信任记录：与本机目录绑定，换机器无效，不入库
+.pi-agent/trust.json
+
+# 临时自检脚本
+agent-workspace/tmp-selfcheck.ts
+
+# 独立实验项目，不随工作台入库
+projects/
+
+# 极简派活运行时数据（无头日志、退出回执、派活 worktree）与会话进度草稿
+.pi-agent/simple-dispatch/
+.pi-agent/progress/*
+!.pi-agent/progress/README.md
+!.pi-agent/progress/TEMPLATE.md
+
+# 从上游拉取的第三方源码副本，只作参考；需要时重新获取，不在此处维护
+# （注：vendor/pi-feishu-agent/ 已含本地 Windows 适配、流式卡片与媒体/弹窗代码，正式纳入版本管理；
+#  其依赖目录仍由全局 **/node_modules/ 忽略，本机凭据与日志由 .pi-agent/feishu-agent/ 忽略）
+vendor/publish-artifact/

@@ -1,0 +1,59 @@
+# Gitleaks 配置：继承官方默认规则，仅在 `generic-api-key` 规则下对已核实的误报做最小化白名单豁免。
+# 说明：
+# - 在 Gitleaks v8.24.2 中，顶层全局 `[allowlist]` 配 `paths` 会直接跳过整份文件（即便设置了 `condition = "AND"`），
+#   因此必须挂在 `[[rules]] id = "generic-api-key"` 的 `[[rules.allowlists]]` 下，以 `condition = "AND"` 同时限定
+#   精确路径与精确行内容，确保同文件内新增的真实密钥仍会被检出。
+# - 不依赖提交 SHA，使 `gitleaks dir` 与 `gitleaks git` 均可稳定通过。
+title = "pi-workbench gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "SQLite UPSERT 租约续期语句中的 excluded.token / excluded.until_ms 列引用"
+  condition = "AND"
+  paths = ['''^agent-workspace[\\/]src[\\/]delivery[\\/]capacity\.ts$''']
+  regexTarget = "line"
+  regexes = [
+    '''DO UPDATE SET token=excluded\.token,until_ms=excluded\.until_ms WHERE goal_execution_leases\.until_ms<=\?''',
+  ]
+
+  [[rules.allowlists]]
+  description = "RFC 6238 Appendix B 公开 SHA-1 TOTP 测试向量"
+  condition = "AND"
+  paths = ['''^agent-workspace[\\/]scripts[\\/]totp-credential\.py$''']
+  regexTarget = "line"
+  regexes = [
+    '''secret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"''',
+  ]
+
+  [[rules.allowlists]]
+  description = "日志脱敏单测中的固定假凭据样例"
+  condition = "AND"
+  paths = ['''^agent-workspace[\\/]tests[\\/]pi-logs\.test\.ts$''']
+  regexTarget = "line"
+  regexes = [
+    '''"token 123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw 已加载"''',
+    '''"_API_KEY=abcdefghijklmnop1234"''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Webhook 验签与脱敏单测中的固定测试 HMAC 密钥"
+  condition = "AND"
+  paths = ['''^agent-workspace[\\/]tests[\\/]external-events\.test\.ts$''']
+  regexTarget = "line"
+  regexes = [
+    '''const secret = 'test-secret-0123456789abcdef0123456789abcdef';''',
+  ]
+
+  [[rules.allowlists]]
+  description = "记忆扩展脱敏单测中的固定假 sk-proj 样例（扩展默认配置后会被 generic-api-key 命中）"
+  condition = "AND"
+  paths = ['''^\.pi-agent[\\/]tests[\\/]memory-extensions\.test\.ts$''']
+  regexTarget = "line"
+  regexes = [
+    '''sanitizeJevState\("\[telegram\] key=sk-proj-abcdefghijklmnopqrstuvwxyz123456"\)''',
+  ]

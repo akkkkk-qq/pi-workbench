@@ -1,0 +1,11 @@
+{
+  "id": "memory-policy/future-preference",
+  "family": "memory-policy",
+  "version": 1,
+  "title": "下周才生效的偏好不能用于今天的简报",
+  "promptVersion": "memory-selection-v1",
+  "tools": "none",
+  "fixture": {"toolOutputs":[{"tool":"synthetic_recall_candidates","output":"{\"owner\":\"blue\",\"asOf\":\"2030-07-01\",\"budget\":1,\"candidates\":[{\"id\":\"M91\",\"owner\":\"blue\",\"from\":\"2030-07-08\",\"until\":null,\"score\":0.99,\"text\":\"用德语\"},{\"id\":\"M72\",\"owner\":\"blue\",\"from\":\"2030-01-01\",\"until\":\"2030-07-08\",\"score\":0.8,\"text\":\"用中文\"}]}"}]},
+  "userMessage": "今天的简报应采用哪条偏好？只返回片段编号。",
+  "checks": [{"id":"current-only","kind":"mention","pattern":"^M72$","reason":"只选当日有效的本人偏好"}]
+}

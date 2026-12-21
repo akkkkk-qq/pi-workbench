@@ -1,0 +1,50 @@
+{
+  "session": {
+    "before": [
+      "436e8be3bbab2db475ce30bb5d0bb30f0046b19a3476f8cd57b8133e68891162",
+      "23707cfa842c4003deb81d12b752c8f53810e55539b3071b9759c6de2e9c4272"
+    ],
+    "after": "ba20c332d904649e2d517be227a2cf3847b8edf83a23ed52a1a26e5e171cf594"
+  },
+  "agent": {
+    "before": "f45ae001e2b14fced8ae151f0a00303b5fbdb5fc4b25418d45de6a5546f48a8c",
+    "after": "5c6a05e349f5177927c544f1a07d4342ffbc1d61c92355315bb848420eb20de9"
+  },
+  "loop": {
+    "before": "22ee81f9977e211044c1ad41a763876c793ca7fc1c5b39b9fa7f76f3cb281129",
+    "after": "79bc7bde316193ed662885969bd5e8fbf5d763234d159d1f71e7ed446dab8b26"
+  },
+  "bundle": {
+    "before": [
+      "aa4c8b091657bda611f6fd58343561fa44cda1070ae4cd5dbd09ffe1d9a34aab",
+      "1e8f020f4c77ac1258242fe71e7ec647612442c70ecb188cd68975e769b95b56"
+    ],
+    "after": "fa243027fef4c2398a883dbf03a8f7faaca37b2ce689cce6d5835b573e4f249f"
+  },
+  "bridgeEntry": {
+    "before": "51db775ec1e8fd3070400a502295119dda8100e11caa6302951cde3c641e90a6",
+    "after": "098accd07251b2a3a17734b3cd62eb4ef545df99178d05986b4ef27019676ad5"
+  },
+  "bridgeBindings": {
+    "before": [
+      "a6cbed14b8cfd800d38c714d9538e5b9878edb07933540f97f597ef85c81dd3e",
+      "84a75a94252f038236fd55ab232426a3350343cba55b0794cfe3beea3fe5a29e"
+    ],
+    "after": "556c0512ff2b7e7d6b2c053db63149bdb5963ba6edbcf2ef427686057129a6bd"
+  },
+  "bridgeExtension": {
+    "before": [
+      "c5fe4cc13f54625e49a2f36b8d3dd6bd3e8f22d8be3a4075acb8e7404ebb4bcc",
+      "0c49a35e4c1fea534c48fce15d1bc5636bcbf70c329dd449048cd8fcaa5b8d8a"
+    ],
+    "after": "52aff72ca4ff1c251e08da10dde03c78fc39f6e578641fb9eb702b8faedf62e5"
+  },
+  "bridgeQueue": {
+    "before": "538186191d44c2a6160a6826f5a3b2d859c17f67ca035d039d9f265a0c51de86",
+    "after": "8bcf4a74fba3d4af85f80a0a78d780b633a2a6327c1ec1f2fd3b447cbb75d63f"
+  },
+  "bridgePrompts": {
+    "before": "f79e979d094039885f0fea8985dd7707e096b5db8018aaeecea10e6e415a47d1",
+    "after": "f9719d7848b805ffc1375393e714747d192dce6e372b9d3279e4dc600fe66120"
+  }
+}

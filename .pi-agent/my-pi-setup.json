@@ -1,0 +1,43 @@
+{
+  "capabilities": {
+    "discovery": "explicit"
+  },
+  "suggestions": {
+    "enabled": false
+  },
+  "workflows": {
+    "concurrency": 8,
+    "maxAgentCalls": 128
+  },
+  "ui": {
+    "showHeader": false,
+    "customFooter": true,
+    "footerStyle": "plain",
+    "footerLines": [
+      [
+        "model",
+        "context",
+        "flex",
+        "git",
+        "pr",
+        "cwd"
+      ]
+    ],
+    "footerItems": [
+      "model",
+      "context",
+      "git",
+      "pr",
+      "cwd"
+    ],
+    "subagentResultDisplay": "full",
+    "bashToolDisplay": "compact",
+    "fileMutationDisplay": "full"
+  },
+  "postEdit": {
+    "command": ""
+  },
+  "subagents": {
+    "roleModels": {}
+  }
+}
